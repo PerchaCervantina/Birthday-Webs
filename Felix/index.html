@@ -49,7 +49,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 .nd{width:9px;height:9px;border-radius:50%;background:var(--pink);box-shadow:0 0 8px var(--pink);flex:none;animation:tw 1.6s infinite}
 .mail{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#100e15;margin-bottom:10px}
 .mail header{display:flex;align-items:center;gap:12px;margin-bottom:8px}
-.mail .ini{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:600;background:linear-gradient(135deg,var(--pink),var(--cyan));color:#0b0a0f;flex:none}
+.mail .ini{width:40px;height:40px;object-fit:cover;border:1px solid #e8457f66;border-radius:50%;display:grid;place-items:center;font-weight:600;background:linear-gradient(135deg,var(--pink),var(--cyan));color:#0b0a0f;flex:none}
 .mail header small{display:block;color:var(--mut);font-size:12.5px}
 .mail p{margin:0;font-size:15.5px;white-space:pre-line}
 .dark{display:flex;align-items:center;gap:20px;padding:0 28px;height:52px;font-size:16px;color:#dedce3;position:relative;z-index:2}
@@ -285,17 +285,17 @@ Gracias por aguantarme en clase, en el proyecto y en las ranked. Que este año t
 Disfruta tu día.`,
   // Felicitaciones del "correo": una entrada por persona
   correos:[
-    {de:"Celia",texto:""},
-    {de:"Leo",texto:""},
-    {de:"Hugo",texto:""},
-    {de:"Aparka",texto:""},
-    {de:"Scooby",texto:""},
-    {de:"Makeda",texto:""},
-    {de:"Rubén",texto:""},
-    {de:"Antonio Jesús",texto:""},
-    {de:"Nico",texto:"Felipeeee felicidades bla bla muchas cosas bonitas\n\nVamo a meterno un jagger no? 🐱"},
-    {de:"Steven",texto:""},
-    {de:"Ina",texto:""}
+    {de:"Celia",foto:"avatars/celia.jpg",texto:""},
+    {de:"Leo",foto:"avatars/leo.jpg",texto:""},
+    {de:"Hugo",foto:"avatars/hugo.jpg",texto:""},
+    {de:"Aparka",foto:"avatars/aparka.jpg",texto:""},
+    {de:"Scooby",foto:"avatars/scooby.jpg",texto:""},
+    {de:"Makeda",foto:"avatars/makeda.jpg",texto:""},
+    {de:"Rubén",foto:"avatars/ruben.jpg",texto:""},
+    {de:"Antonio Jesús",foto:"avatars/antonio.jpg",texto:""},
+    {de:"Nico",foto:"avatars/nico.jpg",texto:"Felipeeee felicidades bla bla muchas cosas bonitas\n\nVamo a meterno un jagger no? 🐱"},
+    {de:"Steven",foto:"avatars/steven.jpg",texto:""},
+    {de:"Ina",foto:"avatars/ina.jpg",texto:""}
   ],
   alias:"₦Ø₮-_-₱ⱤØ₳₴Ø",          // nombre del cartel de SE BUSCA
   premios:["Tarta de cumpleaños","Día libre sin exámenes","Victoria asegurada en la próxima apuesta","Ranked sin trolls","Abrazo de toda la tripulación","Personaje limitado a la primera tirada","Cena pagada por los demás"]
@@ -344,7 +344,7 @@ const R={
  study:[`¿Qué estudio hoy?`,`<p>Nada. Hoy estudiar está <span class="pk">oficialmente desactivado</span>.</p><p>Mañana te hago un plan de repaso, prometido. Hoy toca:</p>${chips([['Velas','/velas'],['Confeti','/confeti'],['Regalo','/regalo']])}`]
 };
 
-R.mail=[null,`<p>Mientras no mirabas he revisado tu correo. Había ${CONFIG.correos.length===1?'un mensaje':'un hilo con '+CONFIG.correos.length+' mensajes'} con el asunto <strong>"Feliz cumpleaños"</strong>. Te los dejo aquí:</p><div class="w">${CONFIG.correos.map(c=>`<div class="mail"><header><span class="ini">${esc(c.de.trim()[0]||'?').toUpperCase()}</span><div><b>${esc(c.de)}</b><small>para ${N} · hoy</small></div></header><p>${c.texto?esc(c.texto):"<em style=\"color:var(--mut)\">Mensaje pendiente</em>"}</p></div>`).join('')}</div><p>Yo no puedo contestar correos, pero se lo puedes decir en persona. Eso también cuenta.</p>`];
+R.mail=[null,`<p>Mientras no mirabas he revisado tu correo. Había ${CONFIG.correos.length===1?'un mensaje':'un hilo con '+CONFIG.correos.length+' mensajes'} con el asunto <strong>"Feliz cumpleaños"</strong>. Te los dejo aquí:</p><div class="w">${CONFIG.correos.map(c=>`<div class="mail"><header>${c.foto?`<img class="ini" src="${esc(c.foto)}" alt="">`:`<span class="ini">${esc(c.de.trim()[0]||'?').toUpperCase()}</span>`}<div><b>${esc(c.de)}</b><small>para ${N} · hoy</small></div></header><p>${c.texto?esc(c.texto):"<em style=\"color:var(--mut)\">Mensaje pendiente</em>"}</p></div>`).join('')}</div><p>Yo no puedo contestar correos, pero se lo puedes decir en persona. Eso también cuenta.</p>`];
 const CONVS=[['mail','Felicitaciones para ti'],['onepiece','One Piece: ideas y teorías'],['katarina','Análisis de Katarina'],['cyber','Cyberpunk: Edgerunners'],['manga','Resumen del manga'],['study','Consejos de estudio']];
 const CARDS=[['explore','Explore ideas',ic.explore],['sum','Summarize this page',ic.sum],['code','Help me code',ic.code],['advice','Give me advice',ic.bulb],['creative','Be creative',ic.spark]];
 
