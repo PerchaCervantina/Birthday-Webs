@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luci.AI · Feliz cumpleaños, Félix</title>
+<meta name="claude:search" content="Una web de cumpleaños que imita la interfaz de un asistente de IA llamado Luci.AI, con barra lateral, conversaciones recientes, tarjetas de sugerencias y un cuadro de chat. Se puede chatear, abrir conversaciones temáticas, soplar velas, lanzar confeti y desbloquear un archivo de regalo con contraseña. Estética oscura cyberpunk en rosa y cian.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#09080d;--side:#0c0b10;--card:#131118;--line:#2a2531;--ink:#ecebf1;--mut:#9b97a5;--pink:#e8457f;--cyan:#5fc7f1;--r:18px}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif;overflow:hidden}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+[hidden]{display:none!important}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#app{position:relative;display:grid;grid-template-columns:345px minmax(0,1fr);height:100vh;height:100dvh;border:1px solid #1d1a22;border-radius:22px;overflow:hidden;background:var(--bg) url(fondo.jpg) right center/cover no-repeat}
+#side{position:relative;z-index:3;background:linear-gradient(180deg,#0d0c11f2,#0a090de0 70%,#0a090d99);border-right:1px solid #1e1b23;display:flex;flex-direction:column;padding:26px 18px 18px;gap:6px;overflow:hidden}
+.brand{display:flex;align-items:center;gap:14px;padding:0 10px 22px}
+.brand img{width:96px;height:96px;object-fit:contain}
+.brand b{font:400 27px Montserrat,sans-serif;letter-spacing:.3px}
+.brand b span{color:var(--pink)}
+.collapse{position:absolute;top:30px;right:22px;color:#8d8996;width:36px;height:36px;display:grid;place-items:center}
+.newchat{margin:4px 10px 28px;height:50px;border:1.5px solid var(--pink);border-radius:26px;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 0 18px #e8457f33,inset 0 0 12px #e8457f1a;transition:.2s}
+.newchat:hover{background:#e8457f14;box-shadow:0 0 26px #e8457f55}
+.nav{display:flex;align-items:center;gap:20px;height:54px;padding:0 28px;border-radius:10px;color:#dedce3;font-size:17px;text-align:left;width:100%;position:relative}
+.nav:hover{background:#16141b}
+.nav.on{background:linear-gradient(90deg,#24182099,#16131a 60%,transparent)}
+.nav.on::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:4px;background:var(--pink);box-shadow:0 0 10px var(--pink)}
+.sep{height:1px;background:#1f1c24;margin:14px 10px}
+.rh{display:flex;align-items:center;gap:20px;padding:6px 28px 10px;color:#cfccd5;font-size:15px}
+.conv{display:flex;align-items:center;gap:20px;height:46px;padding:0 20px 0 28px;border-radius:8px;color:#d6d3dc;font-size:15px;width:100%;text-align:left;position:relative}
+.conv span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.conv .dots{opacity:0;color:#bbb}
+.conv:hover{background:#15131a}
+.conv.on{background:#17151c}.conv.on .dots{opacity:1}
+.conv.on::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:4px;background:var(--pink)}
+.grow{flex:1}
+.conv.new span{color:#fff;font-weight:600}
+.nd{width:9px;height:9px;border-radius:50%;background:var(--pink);box-shadow:0 0 8px var(--pink);flex:none;animation:tw 1.6s infinite}
+.mail{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#100e15;margin-bottom:10px}
+.mail header{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.mail .ini{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:600;background:linear-gradient(135deg,var(--pink),var(--cyan));color:#0b0a0f;flex:none}
+.mail header small{display:block;color:var(--mut);font-size:12.5px}
+.mail p{margin:0;font-size:15.5px;white-space:pre-line}
+.dark{display:flex;align-items:center;gap:20px;padding:0 28px;height:52px;font-size:16px;color:#dedce3;position:relative;z-index:2}
+.tog{margin-left:auto;width:46px;height:26px;border-radius:14px;background:var(--pink);position:relative;box-shadow:0 0 12px #e8457f66;transition:.25s}
+.tog::after{content:"";position:absolute;top:4px;right:4px;width:18px;height:18px;border-radius:50%;background:#d9d6de;border:2px solid #8f8a96;transition:.25s}
+.tog.off{background:#3a3640;box-shadow:none}.tog.off::after{right:24px}
+</style>
+
+<div id="app">
+<aside id="side">
+  <div class="brand"><img src="emblem.png" alt="Luci"><b>Luci.<span>AI</span></b></div>
+  <button class="collapse" id="collapse" aria-label="Plegar barra lateral"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M14 9l-3 3 3 3"/></svg></button>
+  <button class="newchat" id="newchat"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New chat</button>
+  <button class="nav on" data-view="home"><svg class="i" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
+  <button class="nav" data-view="explore"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Explore</button>
+  <button class="nav" data-view="library"><svg class="i" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Library</button>
+  <button class="nav" data-view="settings"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</button>
+  <div class="sep"></div>
+  <div class="rh"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Recent conversations</div>
+  <div id="convs"></div>
+  <div class="grow"></div>
+  <div class="sep"></div>
+  <div class="dark"><svg class="i" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Dark mode<button class="tog" id="tog" role="switch" aria-checked="true" aria-label="Dark mode"></button></div>
+</aside>
+
+<style>
+#main{position:relative;z-index:2;display:flex;flex-direction:column;min-height:0}
+.top{position:absolute;top:22px;right:28px;display:flex;gap:22px;align-items:center;z-index:5}
+.top button{width:44px;height:44px;display:grid;place-items:center;color:#dcd9e1}
+.top svg.i{width:30px;height:30px}
+.menu{display:none;position:absolute;top:18px;left:16px;z-index:6;width:44px;height:44px;place-items:center}
+#scroll{flex:1;overflow-y:auto;min-height:0;scroll-behavior:smooth}
+#home{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px 24px 20px;text-align:center}
+.hero{position:relative;width:min(330px,62vw);aspect-ratio:1}
+.hero img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 30px #e8457f22);animation:float 6s ease-in-out infinite}
+.spark{position:absolute;fill:#ff7fae;filter:drop-shadow(0 0 8px #e8457f);animation:tw 3s ease-in-out infinite}
+.spark.b{fill:#8fd6ff;filter:drop-shadow(0 0 8px #5fc7f1);animation-delay:1.4s}
+@keyframes float{50%{transform:translateY(-6px)}}
+@keyframes tw{50%{opacity:.45;transform:scale(.8)}}
+h1{font:300 clamp(36px,5.4vw,58px)/1.05 Montserrat,sans-serif;margin:18px 0 10px;letter-spacing:.5px}
+h1 em{font-style:normal;color:var(--pink)}
+h1.glitch{animation:gl .6s steps(2) 1}
+@keyframes gl{0%{text-shadow:3px 0 var(--pink),-3px 0 var(--cyan);transform:skewX(-6deg)}40%{text-shadow:-4px 0 var(--pink),4px 0 var(--cyan);transform:translateX(3px)}80%{text-shadow:2px 0 var(--cyan);transform:none}100%{text-shadow:none}}
+.sub{font:400 clamp(17px,2vw,24px) Montserrat,sans-serif;color:#b8b4c0;letter-spacing:.6px;min-height:1.5em}
+.cards{display:grid;grid-template-columns:repeat(5,minmax(0,150px));gap:18px;margin-top:46px;justify-content:center}
+.card{height:104px;border:1px solid #25212b;border-radius:14px;background:#0f0e13cc;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:15px;line-height:1.25;color:#e3e1e7;transition:.2s}
+.card:hover{border-color:#e8457f88;box-shadow:0 0 18px #e8457f22;transform:translateY(-2px)}
+.card svg.i{width:26px;height:26px}
+</style>
+
+<main id="main">
+  <button class="menu" id="menu" aria-label="Abrir menú"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <div class="top">
+    <button id="search" aria-label="Buscar"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+    <button id="user" aria-label="Cuenta"><svg class="i" viewBox="0 0 30 24" style="width:44px"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3.5"/><path d="M5.5 19c1.5-3 4-4 6.5-4s5 1 6.5 4"/><path d="M24 11l2.5 2.5L29 11" fill="currentColor"/></svg></button>
+  </div>
+  <div id="scroll">
+    <section id="home">
+      <div class="hero">
+        <img src="emblem.png" alt="Luci">
+        <svg class="spark" style="left:-4%;top:12%;width:16%" viewBox="0 0 40 40"><path d="M20 0 C21 15 25 19 40 20 C25 21 21 25 20 40 C19 25 15 21 0 20 C15 19 19 15 20 0Z"/></svg>
+        <svg class="spark b" style="right:2%;bottom:16%;width:9%" viewBox="0 0 40 40"><path d="M20 0 C21 15 25 19 40 20 C25 21 21 25 20 40 C19 25 15 21 0 20 C15 19 19 15 20 0Z"/></svg>
+      </div>
+      <h1 id="greet">Good <em>afternoon.</em></h1>
+      <div class="sub" id="sub">What can I help you with today?</div>
+      <div class="cards" id="cards"></div>
+    </section>
+    <section id="chat" hidden></section>
+    <section id="panel" hidden></section>
+  </div>
+
+<style>
+#chat{max-width:860px;margin:0 auto;padding:92px 24px 30px;display:flex;flex-direction:column;gap:22px}
+.m{display:flex;gap:14px;align-items:flex-start;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.m.u{justify-content:flex-end}
+.m.u .b{background:#1a1720;border:1px solid #e8457f55;border-radius:18px 18px 4px 18px;padding:11px 16px;max-width:75%}
+.av{width:40px;height:40px;border-radius:50%;flex:none;background:#14121a url(emblem.png) center/112% no-repeat;border:1px solid #e8457f66;box-shadow:0 0 10px #e8457f33}
+.m.a .b{flex:1;padding-top:8px;font-size:16px;line-height:1.65}
+.b p{margin:0 0 12px}.b p:last-child{margin:0}
+.b ul,.b ol{margin:4px 0 12px;padding-left:22px}.b li{margin:3px 0}
+.b strong{color:#fff}.b .pk{color:var(--pink)}.b .cy{color:var(--cyan)}
+.b code{font:14px 'JetBrains Mono',monospace;background:#1b1821;padding:2px 6px;border-radius:5px;color:#ffb3cf}
+.pre{position:relative;background:#0f0e14;border:1px solid var(--line);border-radius:12px;margin:8px 0 14px;overflow:hidden}
+.pre header{display:flex;justify-content:space-between;align-items:center;padding:6px 12px;font-size:12.5px;color:var(--mut);border-bottom:1px solid var(--line)}
+.pre header button{font-size:12.5px;color:var(--mut);padding:4px 8px;border-radius:6px}.pre header button:hover{background:#1d1a22;color:#fff}
+.pre pre{margin:0;padding:14px 16px;overflow-x:auto;font:14px/1.6 'JetBrains Mono',monospace;color:#e6e3ec}
+.k{color:var(--pink)}.s{color:#9ee6a8}.n{color:var(--cyan)}.c{color:#6d6876}
+.w{opacity:0;transition:opacity .5s}.w.show{opacity:1}
+.think{display:flex;gap:6px;padding-top:16px}.think i{width:7px;height:7px;border-radius:50%;background:var(--pink);animation:bl 1s infinite}.think i:nth-child(2){animation-delay:.15s;background:#c98ee0}.think i:nth-child(3){animation-delay:.3s;background:var(--cyan)}
+@keyframes bl{50%{opacity:.2;transform:translateY(-3px)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.chip{border:1px solid #2d2833;border-radius:20px;padding:6px 14px;font-size:14px;color:#dcd9e1;background:#110f15}
+.chip:hover{border-color:var(--pink)}
+</style>
+
+<style>
+.wanted{width:min(300px,100%);margin:6px 0 14px;background:#e9d9b4;color:#3b2a1a;border-radius:4px;padding:18px 20px 16px;text-align:center;box-shadow:0 10px 30px #0008;font-family:Georgia,serif;transform:rotate(-1.2deg)}
+.wanted h4{margin:0;font:700 42px/1 Georgia,serif;letter-spacing:4px}
+.wanted .ph{aspect-ratio:4/3;margin:10px 0;background:#2b2230;border:3px solid #3b2a1a;overflow:hidden}
+.wanted .ph img{width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:sepia(.25)}
+.wanted .nm{font:700 22px Georgia,'Segoe UI Symbol','Noto Sans',sans-serif;letter-spacing:1px;overflow-wrap:anywhere}
+.wanted .bt{font:700 22px Georgia,serif;margin-top:4px}
+.wanted small{display:block;font-size:11px;margin-top:4px;letter-spacing:1px}
+.champ{border:1px solid #3a2e1e;border-radius:14px;overflow:hidden;margin:6px 0 14px;background:linear-gradient(160deg,#1a1016,#0f0d13)}
+.champ header{padding:16px 18px;background:linear-gradient(90deg,#4a1426,#1a1016);border-bottom:1px solid #3a2e1e}
+.champ header b{display:block;font:500 22px Montserrat,sans-serif}
+.champ header span{color:#d8b27a;font-size:13px}
+.ab{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:12px 18px;border-bottom:1px solid #221d27}
+.ab:last-child{border:0}
+.ab kbd{width:44px;height:44px;display:grid;place-items:center;border-radius:8px;background:#22141c;border:1px solid #c8954f;color:#f0c98a;font:600 15px Inter,sans-serif}
+.ab b{color:#fff}.ab p{margin:2px 0 0;font-size:14px;color:#bdb8c4}
+.fruit{border:1px solid #e8457f55;border-radius:16px;overflow:hidden;margin:6px 0 14px;background:linear-gradient(160deg,#1a0f18,#0d0c12 60%,#0b141a)}
+.fruit header{display:flex;gap:16px;align-items:center;padding:18px;border-bottom:1px solid #2a2230}
+.fruit header .fi{width:88px;height:88px;object-fit:contain;flex:none;filter:drop-shadow(0 0 12px #e8457f55)}
+.fruit header b{display:block;font:500 24px/1.15 Montserrat,sans-serif}
+.fruit header span{color:var(--cyan);font-size:13.5px}
+.fruit .in{padding:14px 18px 4px;color:#cfcad6;font-size:15px}
+.fruit .ab kbd{font-size:18px}
+.pull{padding:4px 18px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.pull .btn{margin:0}
+.res{font-size:14.5px;color:#cfcad6;min-height:1.4em}.res b{color:#ffd36b}.res s{color:var(--mut)}
+.job{border:1px solid #5fc7f155;border-left:4px solid var(--cyan);border-radius:10px;padding:14px 18px;margin:6px 0 14px;background:#0c1418;font:14px/1.6 'JetBrains Mono',monospace}
+.job b{color:var(--cyan)}.job .pk{color:var(--pink)}
+.cake{margin:8px 0 14px;padding:20px;border:1px solid var(--line);border-radius:14px;background:#0f0e14;text-align:center}
+.cv{display:flex;justify-content:center;gap:18px;height:64px;align-items:flex-end}
+.cn{width:12px;height:42px;border-radius:3px;background:repeating-linear-gradient(45deg,var(--pink) 0 6px,#fff 6px 12px);position:relative;cursor:pointer;padding:0}
+.cn::before{content:"";position:absolute;left:50%;top:-22px;width:14px;height:20px;margin-left:-7px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#fff8c4,#ffb02e 55%,#ff5d3a);box-shadow:0 0 16px #ffb02e;animation:fl .25s infinite alternate}
+.cn.out::before{background:none;box-shadow:none;width:2px;margin-left:-1px;border-left:2px dotted #777;border-radius:0;animation:none}
+@keyframes fl{to{transform:scaleY(1.12) rotate(3deg)}}
+.tier{width:230px;height:56px;margin:0 auto;border-radius:10px 10px 4px 4px;background:linear-gradient(#f7c6d8 0 16px,#3a1e2b 16px);box-shadow:inset 0 -6px #2a1520;position:relative}
+.tier::after{content:"";position:absolute;left:0;right:0;top:12px;height:12px;background:radial-gradient(circle at 10px 0,#f7c6d8 9px,transparent 10px) 0 0/22px 12px repeat-x}
+.tier.b2{width:290px;height:62px;margin-top:-2px;background:linear-gradient(#5fc7f1 0 12px,#2a1a27 12px)}
+.tier.b2::after{background:radial-gradient(circle at 10px 0,#5fc7f1 9px,transparent 10px) 0 0/22px 12px repeat-x;top:9px}
+.cake small{display:block;color:var(--mut);margin-top:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;margin-top:12px;height:44px;padding:0 20px;border-radius:22px;border:1.5px solid var(--pink);box-shadow:0 0 14px #e8457f33}
+.btn:hover{background:#e8457f1c}
+</style>
+
+<style>
+#panel{max-width:900px;margin:0 auto;padding:96px 24px 30px}
+#panel h2{font:300 34px/1.1 Montserrat,sans-serif;margin:0 0 6px}
+#panel h2 em{font-style:normal;color:var(--pink)}
+#panel .lead{color:var(--mut);margin:0 0 26px}
+.files{display:grid;gap:10px}
+.file{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 18px;border:1px solid var(--line);border-radius:14px;background:#0f0e13cc;text-align:left;width:100%}
+.file:hover{border-color:#e8457f77}
+.file .ic{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;background:#1a1720;color:var(--pink)}
+.file small{display:block;color:var(--mut);font-size:13px}
+.lock{border:1px solid #e8457f66;border-radius:16px;padding:22px;margin-top:18px;background:#120f16}
+.lock label{display:block;color:var(--mut);font-size:14px;margin-bottom:8px}
+.lock form{display:flex;gap:10px;flex-wrap:wrap}
+.lock input{flex:1;min-width:180px;height:46px;border-radius:12px;border:1px solid var(--line);background:#0b0a0f;padding:0 16px;font-size:16px;font-family:'JetBrains Mono',monospace}
+.lock input:focus{border-color:var(--pink);outline:none}
+.lock .hint{font-size:13.5px;color:var(--mut);margin-top:10px}
+.bar{height:6px;border-radius:3px;background:#1d1a22;overflow:hidden;margin:14px 0 6px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--cyan));transition:width .1s linear}
+.term{font:13.5px/1.7 'JetBrains Mono',monospace;color:var(--cyan);white-space:pre-wrap;min-height:1em}
+.letter{margin-top:18px;padding:26px 28px;border-radius:16px;background:linear-gradient(160deg,#1b1219,#0f0e14);border:1px solid #e8457f55;box-shadow:0 0 40px #e8457f1f;font-size:16.5px;line-height:1.75;white-space:pre-line}
+.letter b{display:block;font:300 28px Montserrat,sans-serif;margin-bottom:12px;color:var(--pink)}
+.set{display:grid;gap:10px}
+.row{display:flex;align-items:center;gap:16px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:#0f0e13cc}
+.row div{flex:1}.row small{display:block;color:var(--mut);font-size:13px}
+.row select,.row input[type=range]{accent-color:var(--pink)}
+.row select{background:#0b0a0f;border:1px solid var(--line);border-radius:10px;height:40px;padding:0 10px;color:var(--ink);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.tile{padding:18px;border:1px solid var(--line);border-radius:14px;background:#0f0e13cc;text-align:left;min-height:110px}
+.tile:hover{border-color:#e8457f88}
+.tile b{display:block;margin-bottom:4px}.tile small{color:var(--mut)}
+</style>
+
+<style>
+.dock{padding:8px 32px 14px;position:relative;z-index:3}
+.box{max-width:1020px;margin:0 auto;height:78px;border:1px solid #3a3440;border-radius:40px;background:#0d0c11e6;display:flex;align-items:center;padding:0 14px 0 26px;gap:14px;box-shadow:0 0 0 1px #00000060,0 0 30px #e8457f10;transition:.2s}
+.box:focus-within{border-color:#e8457f99;box-shadow:0 0 24px #e8457f30}
+.box .clip{color:#bbb7c2;width:44px;height:44px;display:grid;place-items:center}
+.box .vl{width:1px;height:34px;background:#2e2934}
+.box input{flex:1;background:none;border:0;outline:none;font-size:18px;font-family:Montserrat,sans-serif;padding:0 6px}
+.box input::placeholder{color:#7f7b88}
+.box .send{width:52px;height:52px;display:grid;place-items:center;color:var(--pink)}
+.box .send svg{width:32px;height:32px;filter:drop-shadow(0 0 6px #e8457f88)}
+.foot{text-align:center;font-size:13px;color:#a7a3ae;margin-top:12px;display:flex;justify-content:center;align-items:center;gap:8px}
+.foot button{width:22px;height:22px;display:grid;place-items:center;color:#a7a3ae}
+.foot svg.i{width:17px;height:17px}
+#toast{position:fixed;left:50%;bottom:120px;transform:translate(-50%,20px);opacity:0;background:#16131b;border:1px solid #e8457f77;padding:10px 18px;border-radius:12px;font-size:14px;z-index:50;transition:.3s;pointer-events:none;max-width:90vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:40}
+#scrim{display:none}
+@media(max-width:1180px){.cards{grid-template-columns:repeat(3,minmax(0,150px))}}
+@media(max-width:900px){
+ #app{grid-template-columns:minmax(0,1fr);border-radius:0;border:0}
+ #side{position:fixed;left:0;top:0;bottom:0;width:min(320px,86vw);transform:translateX(-102%);transition:.3s;z-index:20}
+ #app.open #side{transform:none}
+ #app.open #scrim{display:block;position:fixed;inset:0;background:#0008;z-index:15}
+ .menu{display:grid}.collapse{display:none}
+ .top{top:16px;right:14px;gap:6px}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr));width:100%;max-width:420px}
+ .card:last-child{grid-column:1/-1}
+ .dock{padding:6px 12px 10px}.box{height:62px;padding:0 8px 0 14px}.box input{font-size:16px}
+ .box .vl{display:none}
+}
+#app.mini{grid-template-columns:0 minmax(0,1fr)}#app.mini #side{padding:0;border:0}
+</style>
+
+  <div class="dock">
+    <form class="box" id="form" autocomplete="off">
+      <button type="button" class="clip" id="clip" aria-label="Adjuntar"><svg class="i" viewBox="0 0 24 24" style="width:26px;height:26px"><path d="M20 11.5l-8.2 8.2a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8"/></svg></button>
+      <span class="vl"></span>
+      <input id="msg" placeholder="Send a message..." aria-label="Mensaje">
+      <button class="send" aria-label="Enviar"><svg class="i" viewBox="0 0 24 24"><path d="M3 4l18 8-18 8 3-8z"/><path d="M6 12h15"/></svg></button>
+    </form>
+    <div class="foot">Luci.AI can make mistakes. Please verify important information. <button id="info" aria-label="Información"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></button></div>
+  </div>
+</main>
+<div id="scrim"></div>
+</div>
+<canvas id="confetti"></canvas>
+<div id="toast" role="status"></div>
+
+<script>
+{
+/* ===== CONFIGURACIÓN: cambia aquí los datos de Félix ===== */
+const CONFIG={
+  nombre:"Félix",
+  edad:21,                       // años que cumple hoy
+  de:"Hugo",                     // quién le regala la web
+  clave:"21122006",              // contraseña de regalo.enc
+  pista:"Una fecha que conoces bien. 8 números, sin barras.",
+  recompensa:1500000000,         // recompensa del cartel, en berries
+  carta:`Esta web la he hecho para ti, así que cualquier bug es un regalo extra.
+
+Gracias por aguantarme en clase, en el proyecto y en las ranked. Que este año tengas buenas notas, partidas sin trolls y un Almacén Digital que compile a la primera.
+
+Disfruta tu día.`,
+  // Felicitaciones del "correo": una entrada por persona
+  correos:[
+    {de:"Celia",texto:""},
+    {de:"Leo",texto:""},
+    {de:"Hugo",texto:""},
+    {de:"Aparka",texto:""},
+    {de:"Scooby",texto:""},
+    {de:"Makeda",texto:""},
+    {de:"Rubén",texto:""},
+    {de:"Antonio Jesús",texto:""},
+    {de:"Nico",texto:""},
+    {de:"Steven",texto:""},
+    {de:"Ina",texto:""}
+  ],
+  alias:"₦Ø₮-_-₱ⱤØ₳₴Ø",          // nombre del cartel de SE BUSCA
+  premios:["Tarta de cumpleaños","Día libre sin exámenes","Victoria asegurada en la próxima apuesta","Ranked sin trolls","Abrazo de toda la tripulación","Personaje limitado a la primera tirada","Cena pagada por los demás"]
+};
+/* ========================================================== */
+
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const N=esc(CONFIG.nombre),E=CONFIG.edad;
+const ic={
+ explore:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>',
+ sum:'<svg class="i" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/></svg>',
+ code:'<svg class="i" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>',
+ bulb:'<svg class="i" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>',
+ spark:'<svg class="i" viewBox="0 0 24 24"><path d="M10 3l1.6 5.4L17 10l-5.4 1.6L10 17l-1.6-5.4L3 10l5.4-1.6z"/><path d="M18 3l.7 2.3L21 6l-2.3.7L18 9l-.7-2.3L15 6l2.3-.7z"/></svg>',
+ chat:'<svg class="i" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.7A8.4 8.4 0 1 1 21 11.5z"/></svg>',
+ dots:'<svg class="i" viewBox="0 0 24 24" style="width:20px"><circle cx="5" cy="12" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="19" cy="12" r="1.2" fill="currentColor"/></svg>',
+ file:'<svg class="i" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/></svg>',
+ lockic:'<svg class="i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+ img:'<svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>'
+};
+
+/* ---------- respuestas ---------- */
+const cake=()=>`<div class="cake w"><div class="cv">${Array.from({length:5},()=>'<button class="cn" aria-label="Vela"></button>').join('')}</div><div class="tier"></div><div class="tier b2"></div><small>5 velas visibles · las otras ${Math.max(E-5,0)} van incluidas en el precio</small><button class="btn blow">Soplar todas</button></div>`;
+const wanted=()=>`<div class="wanted w"><h4>SE BUSCA</h4><div class="ph"><img src="felix.jpg" alt="Foto de perfil de Félix"></div><div class="nm">${esc(CONFIG.alias)}</div><div class="bt">฿ <span class="bounty" data-to="${CONFIG.recompensa}">0</span></div><small>VIVO Y DE CUMPLEAÑOS</small></div>`;
+const code=`<div class="pre w"><header><span>kotlin</span><button class="copy">Copy</button></header><pre><span class="k">data class</span> Persona(<span class="k">val</span> nombre: String, <span class="k">var</span> edad: Int)
+
+<span class="k">fun</span> main() {
+    <span class="k">val</span> felix = Persona(<span class="s">"${N}"</span>, <span class="n">${E-1}</span>)
+    felix.edad++  <span class="c">// hoy, 0 errores</span>
+    println(<span class="s">"¡Feliz cumpleaños, \${felix.nombre}! Ya tienes \${felix.edad}."</span>)
+}</pre></div><div class="pre w"><header><span>output</span></header><pre>¡Feliz cumpleaños, ${N}! Ya tienes ${E}.
+<span class="c">Process finished with exit code 0</span></pre></div>`;
+const chips=list=>`<div class="chips w">${list.map(([t,q])=>`<button class="chip" data-q="${esc(q)}">${esc(t)}</button>`).join('')}</div>`;
+
+const R={
+ explore:`<p>Ideas para hoy, que es <span class="pk">tu día</span>:</p><ol><li><strong>Desayuno de campeón.</strong> Nada de café de máquina del instituto.</li><li><strong>Maratón sin culpa:</strong> un par de episodios de lo que estés viendo.</li><li><strong>Una ranked.</strong> Si pierdes no cuenta: es tu cumple.</li><li><strong>Cero commits.</strong> El Almacén Digital puede esperar 24 horas.</li><li><strong>Cena con la tripulación.</strong> Elige tú el sitio.</li></ol><p>¿Enciendo las velas?</p>${chips([['Enciende las velas','/velas'],['¿Y mi regalo?','¿Dónde está mi regalo?']])}`,
+ sum:`<p><strong>Resumen de esta página</strong></p><ul><li><strong>Usuario:</strong> ${N}</li><li><strong>Estado:</strong> un año más sabio (supuestamente)</li><li><strong>Nivel:</strong> <span class="cy">${E-1}</span> → <span class="pk">${E}</span></li><li><strong>Logros del año:</strong> sobrevivir a DAM, arrancar el proyecto intermodular y no romper (del todo) la base de datos</li><li><strong>Valoración:</strong> ★★★★★</li></ul><p>Conclusión: página verificada. Lo de que es tu cumpleaños, no hace falta contrastarlo.</p>`,
+ code:`<p>Aquí tienes el único código que importa hoy:</p>${code}<p>Compila a la primera. Hoy todo compila a la primera.</p>`,
+ advice:`<p>Mis consejos para un cumpleaños óptimo:</p><ul><li><strong>Silencia el grupo de clase.</strong> Las felicitaciones las lees luego, de golpe, que hace más ilusión.</li><li><strong>Acepta toda la tarta que te ofrezcan.</strong> Las calorías de cumpleaños no se cuentan, es un dato verificado.</li><li><strong>No abras el IDE.</strong> Si lo abres, que sea para jugar.</li></ul><p>Y el más importante: pide un deseo cuando soples. Yo no lo leo, prometido.</p>${chips([['Soplar velas','/velas']])}`,
+ creative:`<p>Te he escrito algo:</p><p><em>Entre luces de neón y lluvia en Night City,<br>alguien cumple años y no lo dice muy alto.<br>Ha cruzado su Grand Line de exámenes<br>con un sombrero de paja y sueños de más.<br>Esquiva los bugs como quien lanza dagas,<br>salta de función en función sin mirar atrás.<br>Hoy el servidor se apaga a su favor:<br>feliz cumpleaños, ${N}. Sube un nivel más.</em></p>${chips([['Otra cosa: confeti','/confeti']])}`,
+ onepiece:[`Luci, ¿cuál sería mi recompensa si fuera pirata?`,`<p>He hecho los cálculos. Con los delitos acumulados este año (arreglar bugs a las 2 de la mañana, sobrevivir a DAM y cumplir años sin pedir permiso), la Marina ha actualizado tu cartel:</p>${wanted()}<p>Y ya sabemos por qué la recompensa es tan alta. Te comiste esta fruta:</p><div class="fruit w"><header><img class="fi" src="fruta.png" alt="Gacha Gacha no Mi"><div><b>Gacha Gacha no Mi</b><span>Fruta del Diablo · Paramecia · usuario: ${N}</span></div></header><p class="in">Permite invocar cápsulas gacha y decidir, más de lo que debería, qué sale dentro. Debilidad: el mar, como todas. Y las pocas tiradas que no le salen a la primera.</p><div class="ab"><kbd>%</kbd><div><b>Probabilidades rotas</b><p>El RNG del mundo real se dobla a su favor. Apuestas, sorteos, gachas: donde los demás sacan comunes, a él le salen las de cinco estrellas. La Marina todavía no se lo explica.</p></div></div><div class="ab"><kbd>⌖</kbd><div><b>Manos de veterano</b><p>No todo es suerte. A cada tirada le suma reflejos de jugador de toda la vida: sabe cuándo tirar, cuándo guardar y cómo exprimir hasta el último recurso de la partida.</p></div></div><div class="ab"><kbd>✚</kbd><div><b>Cápsulas de apoyo</b><p>Lo raro que saca no se lo queda. Invoca cápsulas que dan ventaja a sus aliados, y aparece justo cuando alguien de la tripulación necesita un cable.</p></div></div><div class="ab"><kbd>◎</kbd><div><b>Leer el mapa</b><p>Es un oyente de diez. Antes de lanzar la siguiente tirada, escucha y sabe qué necesita cada compañero. Por eso sus cápsulas casi nunca fallan.</p></div></div><div class="pull"><button class="btn gacha">Tirar cápsula</button><div class="res" aria-live="polite">Probabilidad de ★★★★★: <s>0,6%</s> <b>100%</b></div></div></div>`],
+ katarina:[`Si fuera campeón de LoL, ¿cómo sería mi kit?`,`<p>Análisis completado. Tu ficha de campeón:</p><div class="champ w"><header><b>${N}</b><span>El Cumpleañero Imparable · Asesino / Mid</span></header><div class="ab"><kbd>P</kbd><div><b>Tarta reconfortante</b><p>Cada felicitación que recibe le da un 5% de velocidad de movimiento. Hoy no tiene límite.</p></div></div><div class="ab"><kbd>Q</kbd><div><b>Commit veloz</b><p>Lanza un commit que rebota entre tres enemigos. Si el mensaje es "fix", hace daño doble.</p></div></div><div class="ab"><kbd>W</kbd><div><b>Café de máquina</b><p>Gana velocidad de ataque durante 4 segundos. Después, se arrepiente.</p></div></div><div class="ab"><kbd>E</kbd><div><b>Salto de línea</b><p>Se teletransporta a cualquier pupitre del aula y golpea a quien esté cerca.</p></div></div><div class="ab"><kbd>R</kbd><div><b>Lluvia de velas</b><p>Canaliza y lanza ${E} dagas de fuego a todos los enemigos cercanos. Cada asesinato reduce el enfriamiento.</p></div></div></div><p>Combo recomendado: <code>E → R → irse a celebrar</code>. Main asegurado.</p>`],
+ cyber:[`Luci, llévame a la luna.`,`<p>La luna tendrá que esperar. Antes tienes un contrato:</p><div class="job w"><b>// CONTRATO · CUMPLEAÑOS</b><br>Cliente: <span class="pk">${esc(CONFIG.de)}</span><br>Objetivo: recuperar <b>regalo.enc</b> de la Library<br>Seguridad: contraseña · ICE nivel bajo<br>Recompensa: lo que hay dentro</div><p>Cuando estés listo, entra a hackearlo.</p>${chips([['Hackear regalo.enc','/hackear']])}`],
+ manga:[`Hazme un resumen del manga.`,`<p><strong>Resumen de "${N}", volumen ${E}:</strong></p><ul><li><strong>Arco inicial:</strong> los primeros años. Relleno de calidad, nadie lo salta.</li><li><strong>Arco DAM:</strong> aparecen Java, SQL y un compañero llamado ${esc(CONFIG.de)}. Se forma la alianza del Almacén Digital.</li><li><strong>Arco actual:</strong> cumpleaños. Velas, tarta y un archivo cifrado.</li></ul><p><strong>Próximo capítulo:</strong> aún no está escrito. Spoiler: pinta bien.</p>`],
+ study:[`¿Qué estudio hoy?`,`<p>Nada. Hoy estudiar está <span class="pk">oficialmente desactivado</span>.</p><p>Mañana te hago un plan de repaso, prometido. Hoy toca:</p>${chips([['Velas','/velas'],['Confeti','/confeti'],['Regalo','/regalo']])}`]
+};
+
+R.mail=[null,`<p>Mientras no mirabas he revisado tu correo. Había ${CONFIG.correos.length===1?'un mensaje':'un hilo con '+CONFIG.correos.length+' mensajes'} con el asunto <strong>"Feliz cumpleaños"</strong>. Te los dejo aquí:</p><div class="w">${CONFIG.correos.map(c=>`<div class="mail"><header><span class="ini">${esc(c.de.trim()[0]||'?').toUpperCase()}</span><div><b>${esc(c.de)}</b><small>para ${N} · hoy</small></div></header><p>${c.texto?esc(c.texto):"<em style=\"color:var(--mut)\">Mensaje pendiente</em>"}</p></div>`).join('')}</div><p>Yo no puedo contestar correos, pero se lo puedes decir en persona. Eso también cuenta.</p>`];
+const CONVS=[['mail','Felicitaciones para ti'],['onepiece','One Piece: ideas y teorías'],['katarina','Análisis de Katarina'],['cyber','Cyberpunk: Edgerunners'],['manga','Resumen del manga'],['study','Consejos de estudio']];
+const CARDS=[['explore','Explore ideas',ic.explore],['sum','Summarize this page',ic.sum],['code','Help me code',ic.code],['advice','Give me advice',ic.bulb],['creative','Be creative',ic.spark]];
+
+$('#convs').innerHTML=CONVS.map(([k,t])=>`<button class="conv${k==='mail'?' new':''}" data-c="${k}">${ic.chat}<span>${esc(t)}</span>${k==='mail'?'<i class="nd" aria-label="Sin leer"></i>':''}<i class="dots">${ic.dots}</i></button>`).join('');
+$('#cards').innerHTML=CARDS.map(([k,t,i])=>`<button class="card" data-k="${k}" data-t="${esc(t)}">${i}<span>${t.replace(' ','<br>')}</span></button>`).join('');
+
+/* ---------- saludo ---------- */
+const h=new Date().getHours();
+const part=h<6?'night.':h<13?'morning.':h<21?'afternoon.':'evening.';
+$('#greet').innerHTML=`Good <em>${part}</em>`;
+setTimeout(()=>{const g=$('#greet');g.classList.add('glitch');setTimeout(()=>{g.innerHTML=`Happy <em>birthday, ${N}.</em>`},250);setTimeout(()=>g.classList.remove('glitch'),700)},2600);
+setTimeout(()=>{if(document.querySelector('.conv.new'))toast('Luci ha encontrado 1 conversación nueva en tu correo.')},4200);
+
+/* ---------- vistas ---------- */
+let log=[],busy=false;
+const scroll=$('#scroll');
+function show(v){
+  $('#home').hidden=v!=='home';$('#chat').hidden=v!=='chat';$('#panel').hidden=!['explore','library','settings'].includes(v);
+  document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('on',b.dataset.view===v));
+  if(v!=='chat')document.querySelectorAll('.conv').forEach(b=>b.classList.remove('on'));
+  $('#app').classList.remove('open');scroll.scrollTop=0;
+}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2800)}
+
+function add(role,html){
+  const m=document.createElement('div');m.className='m '+(role==='u'?'u':'a');
+  m.innerHTML=role==='u'?`<div class="b">${html}</div>`:`<span class="av"></span><div class="b">${html}</div>`;
+  $('#chat').appendChild(m);log.push([role,html]);save();
+  return m;
+}
+function down(){scroll.scrollTop=scroll.scrollHeight}
+
+async function reply(html,after){
+  busy=true;
+  const m=document.createElement('div');m.className='m a';m.innerHTML='<span class="av"></span><div class="b"><div class="think"><i></i><i></i><i></i></div></div>';
+  $('#chat').appendChild(m);down();
+  await new Promise(r=>setTimeout(r,700+Math.random()*500));
+  const b=m.querySelector('.b');b.innerHTML=html;
+  const nodes=[],walk=n=>{for(const c of n.childNodes){if(c.nodeType===3){if(c.textContent.trim()&&!c.parentElement.closest('.w')){nodes.push([c,c.textContent]);c.textContent=''}}else walk(c)}};
+  walk(b);
+  for(const [n,t] of nodes){for(let i=0;i<t.length;i+=3){n.textContent=t.slice(0,i+3);if(i%30===0)down();await new Promise(r=>setTimeout(r,12))}}
+  b.querySelectorAll('.w').forEach(w=>w.classList.add('show'));
+  bind(b);log.push(['a',html]);save();down();busy=false;
+  if(after)after(b);
+}
+function bind(b){
+  b.querySelectorAll('.bounty').forEach(el=>{const to=+el.dataset.to,t0=performance.now();const f=t=>{const p=Math.min((t-t0)/1800,1);el.textContent=Math.round(to*(1-(1-p)**3)).toLocaleString('es-ES');if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
+}
+function startChat(){show('chat');$('#chat').innerHTML='';log=[]}
+
+function ask(text,key){
+  if(busy)return;
+  if($('#chat').hidden)startChat();
+  add('u',esc(text));down();
+  if(key&&R[key]){reply(R[key]);return}
+  route(text);
+}
+function route(t){
+  const s=t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  if(/^\/(velas|tarta)|tarta|vela|pastel|soplar/.test(s))return reply(`<p>Velas encendidas. Pide un deseo y sopla, ${N}.</p>${cake()}`);
+  if(/^\/confeti|confeti|fiesta|celebra/.test(s))return reply(`<p>Desplegando confeti en rosa y cian…</p>`,()=>confetti());
+  if(/^\/(regalo|hackear)|regalo|sorpresa|hack/.test(s))return reply(`<p>Hay un archivo a tu nombre en la <strong>Library</strong>: <code>regalo.enc</code>. Está cifrado. Te abro la terminal.</p>`,()=>setTimeout(()=>{showLib(true)},900));
+  if(/^\/ayuda|^\/help|comandos/.test(s))return reply(`<p>Comandos disponibles hoy:</p><ul><li><code>/velas</code> — tarta con velas para soplar</li><li><code>/confeti</code> — lo que parece</li><li><code>/regalo</code> — abre el archivo cifrado</li></ul>`);
+  if(/correo|mensajes|felicitacion|mail/.test(s))return reply(R.mail[1]);
+  if(/one piece|luffy|pirata|recompensa|sombrero/.test(s))return reply(R.onepiece[1]);
+  if(/katarina|league|\blol\b|campeon|ranked/.test(s))return reply(R.katarina[1]);
+  if(/lucy|cyberpunk|edgerunner|luna|night city/.test(s))return reply(R.cyber[1]);
+  if(/edad|cuantos anos|viejo|mayor/.test(s))return reply(`<p>Hoy cumples <span class="pk"><strong>${E}</strong></span>. En binario, <code>${E.toString(2)}</code>, que suena mucho más joven.</p>`);
+  if(/gracias|thank/.test(s))return reply(`<p>De nada. ${esc(CONFIG.de)} me programó para decírtelo bien: <strong>feliz cumpleaños, ${N}</strong>.</p>`);
+  if(/quien te|hugo|creador|programo/.test(s))return reply(`<p>Me programó ${esc(CONFIG.de)}, con una sola tarea: que hoy tengas un buen día. Llevo un 100% de dedicación.</p>`);
+  if(/hola|buenas|hey|hello|hi\b/.test(s))return reply(`<p>¡Hola, ${N}! Feliz cumpleaños. ¿Qué te apetece?</p>${chips([['Velas','/velas'],['Confeti','/confeti'],['Mi regalo','/regalo']])}`);
+  const f=[`Buena pregunta. Mi respuesta oficial de hoy es: feliz cumpleaños, ${N}.`,`He consultado todas mis fuentes y coinciden en una cosa: hoy mandas tú.`,`Podría responderte a eso, pero hoy estoy en modo cumpleaños. Prueba con <code>/velas</code>, <code>/confeti</code> o <code>/regalo</code>.`];
+  reply(`<p>${f[Math.floor(Math.random()*f.length)]}</p>`);
+}
+
+/* ---------- paneles ---------- */
+function showLib(focus){
+  show('library');
+  $('#panel').innerHTML=`<h2>Library</h2><p class="lead">Archivos guardados para ${N}.</p><div class="files">
+   <button class="file" id="gift"><span class="ic">${ic.lockic}</span><span><b>regalo.enc</b><small>Cifrado · enviado por ${esc(CONFIG.de)}</small></span><small>hoy</small></button>
+   <button class="file" data-q="/velas"><span class="ic">${ic.file}</span><span><b>tarta_final_v2_DEFINITIVA.cake</b><small>Pendiente de soplar</small></span><small>hoy</small></button>
+   <button class="file" data-q="/confeti"><span class="ic">${ic.img}</span><span><b>confeti.png</b><small>Rosa y cian, en alta resolución</small></span><small>hoy</small></button>
+  </div><div id="lockzone"></div>`;
+  $('#gift').onclick=openLock;if(focus)openLock();
+}
+function openLock(){
+  const z=$('#lockzone');if(z.firstChild)return z.querySelector('input')?.focus();
+  z.innerHTML=`<div class="lock"><label for="pass">regalo.enc está protegido. Introduce la clave:</label><form id="pf"><input id="pass" type="text" placeholder="contraseña" spellcheck="false"><button class="btn" style="margin:0">Descifrar</button></form><div class="hint">Pista: ${esc(CONFIG.pista)}</div><div class="bar"><i></i></div><div class="term" id="term"></div></div>`;
+  const inp=$('#pass');inp.focus();
+  $('#pf').onsubmit=async e=>{
+    e.preventDefault();
+    const v=inp.value.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+    const term=$('#term'),bar=z.querySelector('.bar i');
+    if(v!==CONFIG.clave.toLowerCase()){term.style.color='var(--pink)';term.textContent='> ACCESO DENEGADO. El ICE te ha visto. Inténtalo otra vez.';inp.select();return}
+    term.style.color='';inp.disabled=true;
+    const lines=['> conectando con regalo.enc…','> rompiendo ICE… ok','> descifrando capa 1/3… ok','> descifrando capa 2/3… ok','> descifrando capa 3/3… ok','> ACCESO CONCEDIDO'];
+    for(let i=0;i<lines.length;i++){term.textContent+=(i?'\n':'')+lines[i];bar.style.width=((i+1)/lines.length*100)+'%';await new Promise(r=>setTimeout(r,420))}
+    const l=document.createElement('div');l.className='letter';l.innerHTML=`<b>Feliz cumpleaños, ${N}.</b>${esc(CONFIG.carta)}\n\n— ${esc(CONFIG.de)}`;
+    z.appendChild(l);l.scrollIntoView({behavior:'smooth',block:'start'});confetti();
+  };
+}
+function showExplore(){
+  show('explore');
+  const t=[['Velas','Tarta con velas para soplar','/velas'],['Confeti','Celebración inmediata','/confeti'],['Regalo','Un archivo cifrado te espera','/regalo'],['Recompensa pirata','¿Cuánto vale tu cabeza?','¿Cuál sería mi recompensa pirata?'],['Ficha de campeón','Tu kit en la Grieta','Hazme un kit de campeón de LoL'],['Contrato','Un trabajo en Night City','Llévame a la luna'],['Tu edad','En binario parece menos','¿Cuántos años cumplo?'],['Correo','Tienes felicitaciones sin leer','¿Tengo mensajes en el correo?'],['Créditos','¿Quién me ha creado?','¿Quién te programó?']];
+  $('#panel').innerHTML=`<h2>Explore</h2><p class="lead">Cosas que puedes pedirme hoy.</p><div class="grid">${t.map(([a,b,q])=>`<button class="tile" data-q="${esc(q)}"><b>${a}</b><small>${b}</small></button>`).join('')}</div>`;
+}
+function showSettings(){
+  show('settings');
+  $('#panel').innerHTML=`<h2>Settings</h2><p class="lead">Configuración de la sesión de ${N}.</p><div class="set">
+   <div class="row"><div><b>Modo cumpleaños</b><small>No se puede desactivar hasta mañana.</small></div><button class="tog" id="bday" role="switch" aria-checked="true" aria-label="Modo cumpleaños"></button></div>
+   <div class="row"><div><b>Modelo</b><small>Elige versión de Luci.</small></div><select id="model"><option>Luci ${E}.0 · Birthday</option><option>Luci ${E-1}.0 · Legacy</option></select></div>
+   <div class="row"><div><b>Cantidad de confeti</b><small>Afecta a /confeti y al regalo.</small></div><input type="range" id="amount" min="60" max="400" value="${amount}"></div>
+   <div class="row"><div><b>Prueba</b><small>Lanzar confeti ahora.</small></div><button class="btn" data-q="/confeti" style="margin:0">Probar</button></div>
+  </div>`;
+  $('#bday').onclick=()=>toast('Nice try. El modo cumpleaños sigue activo.');
+  $('#model').onchange=e=>{if(e.target.selectedIndex===1){toast(`Luci ${E-1}.0 ya no está disponible: alguien ha cumplido años.`);e.target.selectedIndex=0}};
+  $('#amount').oninput=e=>{amount=+e.target.value};
+}
+
+/* ---------- confeti ---------- */
+let amount=180;
+const cv=$('#confetti'),cx=cv.getContext('2d');let parts=[],raf=0;
+function confetti(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){toast('🎉');return}
+  cv.width=innerWidth;cv.height=innerHeight;
+  const cols=['#e8457f','#5fc7f1','#ffffff','#ff8fbd','#9fdcff'];
+  for(let i=0;i<amount;i++)parts.push({x:innerWidth*(.2+Math.random()*.6),y:innerHeight*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,r:Math.random()*Math.PI,w:6+Math.random()*6,c:cols[i%cols.length],l:0});
+  if(!raf)raf=requestAnimationFrame(tick);
+}
+function tick(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  parts=parts.filter(p=>p.y<cv.height+20&&p.l<400);
+  for(const p of parts){p.vy+=.32;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=.15;p.l++;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.w/4,p.w,p.w/2);cx.restore()}
+  raf=parts.length?requestAnimationFrame(tick):0;
+}
+
+/* ---------- eventos ---------- */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.k){if(busy)return;startChat();ask(t.dataset.t,t.dataset.k);return}
+  if(t.dataset.c){if(busy)return;const [q,a]=R[t.dataset.c];startChat();document.querySelectorAll('.conv').forEach(b=>b.classList.toggle('on',b===t));document.querySelectorAll('.nav').forEach(b=>b.classList.remove('on'));t.classList.remove('new');t.querySelector('.nd')?.remove();if(q)add('u',esc(q));reply(a);return}
+  if(t.dataset.q){ask(t.dataset.q);return}
+  if(t.dataset.view){const v=t.dataset.view;v==='home'?(show('home')):v==='library'?showLib():v==='explore'?showExplore():showSettings();return}
+  if(t.classList.contains('cn')){t.classList.add('out');checkCake(t.closest('.cake'));return}
+  if(t.classList.contains('blow')){const c=t.closest('.cake');c.querySelectorAll('.cn').forEach((n,i)=>setTimeout(()=>{n.classList.add('out');if(i===4)checkCake(c)},i*120));return}
+  if(t.classList.contains('gacha')){const res=t.parentElement.querySelector('.res'),P=CONFIG.premios;res.textContent='Girando…';t.disabled=true;setTimeout(()=>{res.innerHTML=`★★★★★ <b>${esc(P[Math.floor(Math.random()*P.length)])}</b> · otra vez a la primera`;t.disabled=false},700);return}
+  if(t.classList.contains('copy')){const pre=t.closest('.pre').querySelector('pre');navigator.clipboard?.writeText(pre.innerText).then(()=>{t.textContent='Copied'},()=>{t.textContent='No se pudo'}).finally(()=>setTimeout(()=>t.textContent='Copy',1500));return}
+});
+function checkCake(c){
+  if(c.dataset.done||[...c.querySelectorAll('.cn')].some(n=>!n.classList.contains('out')))return;
+  c.dataset.done=1;c.querySelector('.blow').disabled=true;confetti();
+  setTimeout(()=>{if(!busy)reply(`<p>Deseo registrado. No me lo cuentes, que entonces no se cumple. Lo he guardado cifrado, por si acaso.</p>`)},900);
+}
+$('#form').onsubmit=e=>{e.preventDefault();const v=$('#msg').value.trim();if(!v||busy)return;$('#msg').value='';ask(v)};
+$('#newchat').onclick=()=>{show('home');$('#chat').innerHTML='';log=[];save()};
+$('#tog').onclick=e=>{const b=e.currentTarget;b.classList.add('off');b.setAttribute('aria-checked','false');toast('Night City no tiene modo claro.');setTimeout(()=>{b.classList.remove('off');b.setAttribute('aria-checked','true')},900)};
+$('#collapse').onclick=()=>{$('#app').classList.add('mini');toast('Barra plegada. Pulsa el menú para volver.');$('#menu').style.display='grid'};
+$('#menu').onclick=()=>{const a=$('#app');if(a.classList.contains('mini')){a.classList.remove('mini');if(innerWidth>900)$('#menu').style.display=''}else a.classList.toggle('open')};
+$('#scrim').onclick=()=>$('#app').classList.remove('open');
+$('#search').onclick=()=>toast(`1 resultado: "${CONFIG.nombre} cumple años hoy".`);
+$('#user').onclick=()=>toast(`Sesión: ${CONFIG.nombre} · Plan Birthday Pro`);
+$('#clip').onclick=()=>toast('Adjuntar está desactivado hoy. Lo importante ya está en Library.');
+$('#info').onclick=()=>toast('Excepto hoy: que es tu cumpleaños está verificado.');
+
+/* ---------- guardar estado al recargar ---------- */
+function save(){window.claude?.hot?.snapshot?.(()=>({log}))}
+function start(d){
+  if(d&&d.log&&d.log.length){show('chat');for(const [r,h] of d.log){const m=add(r,h);if(r==='a'){m.querySelectorAll('.w').forEach(w=>w.classList.add('show'));bind(m)}}}
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
