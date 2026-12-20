@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brecha: archivos de Ina</title>
+<meta name="claude:search" content="Escape room de SQL con interfaz de hackeo tipo HUD en negro, morado y rosa, guardado por una IA con forma de murciélago morado con gafas que comenta cada intento. Cada consulta SELECT, WHERE, JOIN o GROUP BY correcta extrae una foto cifrada; las tarjetas de palabras clave se leen en voz alta y al final aparece un modelo entidad-relación y una felicitación de cumpleaños.">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0611;--ink:#fbf4ff;--dim:#a493b8;--li:#c6a4ff;--liA:rgba(198,164,255,.14);--pk:#ff5fae;--pkT:#ff9ccd;--pkA:rgba(255,95,174,.15);--bad:#ff4d6d;--line:#33224a;--mono:'Share Tech Mono',ui-monospace,monospace;--ui:'Rajdhani',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#2a1240,transparent 60%),var(--bg);color:var(--ink);font:17px/1.5 var(--ui);font-weight:500;overflow-x:clip;min-height:100vh}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(198,164,255,.035) 0 1px,transparent 1px 3px);z-index:60}
+h1,h2,h3{line-height:1.05;margin:0;font-weight:700}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:2px solid var(--pk);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px;position:relative;z-index:2}
+.cut{clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#bg{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.mem{position:absolute;opacity:0;animation:mem 9s ease-in-out forwards}
+.mem img{display:block;width:100%;height:auto;filter:drop-shadow(0 0 14px rgba(198,164,255,.45))}
+.mem.fd img{-webkit-mask-image:radial-gradient(ellipse at center,#000 45%,transparent 72%);mask-image:radial-gradient(ellipse at center,#000 45%,transparent 72%)}
+.mem small{display:block;margin-top:4px;font:12px var(--mono);color:var(--li);text-align:center}
+.mem::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(11,6,17,.35) 0 1px,transparent 1px 3px)}
+@keyframes mem{0%{opacity:0;transform:scale(.94);filter:blur(16px) hue-rotate(120deg)}12%{opacity:.35;filter:blur(4px) hue-rotate(40deg)}14%{opacity:.1;transform:translateX(6px)}17%{opacity:.6;transform:none;filter:none}78%{opacity:.55;filter:none}100%{opacity:0;transform:scale(1.04) translateY(-12px);filter:blur(12px)}}
+.hw{position:absolute;width:210px;background:var(--pkA);border:1px solid rgba(255,95,174,.4);opacity:.42;font:12px/1.45 var(--mono);color:var(--pkT)}
+.hw.l{background:var(--liA);border-color:rgba(198,164,255,.4);color:var(--li)}
+.hw b{display:block;height:7px;margin:6px;background:currentColor;opacity:.6}
+.hw pre{margin:0;padding:2px 8px 8px;min-height:74px;white-space:pre-wrap;font:inherit}
+@media(max-width:700px){.hw.x{display:none}}
+.ping{position:fixed;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;border:2px solid var(--li);z-index:3;pointer-events:none;animation:ping 1.4s ease-out forwards}
+@keyframes ping{to{transform:scale(220);opacity:0;border-width:.1px}}
+</style>
+<div id="bg" aria-hidden="true"></div>
+
+<style>
+.ram{display:flex;align-items:center;gap:10px;justify-content:center;padding:14px 0 0;font:13px var(--mono);color:var(--li)}
+.segs{display:flex;gap:4px}
+.seg{width:clamp(10px,2.2vw,18px);height:26px;border:1px solid var(--li);transform:skewX(-12deg);opacity:.35}
+.seg.on{background:var(--li);opacity:1;box-shadow:0 0 10px var(--li)}
+header .wrap{padding-top:10px;padding-bottom:14px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:end;justify-content:space-between}
+.tg0{font:14px var(--mono);color:var(--pkT)}
+h1{font-size:clamp(32px,6vw,52px)}
+h1 b{color:var(--pk);text-shadow:0 0 18px rgba(255,95,174,.5)}
+.hr{display:flex;flex-wrap:wrap;gap:8px}
+.trg{font:14px var(--mono);color:var(--dim);border:1px solid rgba(255,95,174,.5);padding:6px 10px;display:flex;gap:8px;align-items:center}
+.trg i{width:10px;height:10px;background:var(--pk);display:inline-block;animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:.2}}
+#voz{font:14px var(--mono);border:1px solid var(--li);background:var(--liA);color:var(--li);padding:6px 12px;min-height:38px}
+#voz[aria-pressed=false]{color:var(--dim);border-color:var(--line);background:transparent}
+</style>
+<header>
+  <div class="ram"><span>RAM</span><div class="segs" id="segs"></div><span id="ramn"></span></div>
+  <div class="wrap">
+    <div>
+      <div class="tg0">&gt; objetivo marcado · cumpleaños.exe</div>
+      <h1>Brecha: archivos de <b id="nom">Ina</b></h1>
+    </div>
+    <div class="hr">
+      <button id="voz" aria-pressed="true">VOZ: SÍ</button>
+      <div class="trg"><i></i><span id="trace">rastreo enemigo: dormido</span></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.dm{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;margin:4px 0 16px;padding:12px 14px;background:rgba(18,8,28,.88);border:1px solid var(--li);box-shadow:0 0 30px rgba(198,164,255,.15)}
+.pf{position:relative;width:clamp(96px,16vw,136px);aspect-ratio:1;background:radial-gradient(circle at 50% 60%,rgba(198,164,255,.3),transparent 70%);border:1px solid var(--line)}
+.pf::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 1px,transparent 1px 4px)}
+.pf img{position:absolute;inset:6px 6px 0;width:calc(100% - 12px);height:calc(100% - 6px);object-fit:contain;object-position:bottom;display:block;animation:hov 3s ease-in-out infinite alternate;filter:drop-shadow(0 0 8px rgba(198,164,255,.45))}
+@keyframes hov{to{transform:translateY(-4px)}}
+.pf.gl img{animation:gl .45s steps(3)}
+@keyframes gl{0%{transform:translate(4px,0);filter:hue-rotate(90deg)}50%{transform:translate(-4px,2px);filter:hue-rotate(-60deg) saturate(3)}100%{transform:none}}
+.who{font:13px var(--mono);color:var(--li)}
+.who span{color:var(--pk)}
+#say{margin:2px 0 0;font-size:clamp(18px,2.4vw,22px);font-weight:600;min-height:2.6em}
+#say::after{content:"▌";color:var(--pk);animation:bl .8s steps(2) infinite;margin-left:2px}
+</style>
+<div class="wrap">
+  <div class="dm cut">
+    <div class="pf" id="pf">
+      <img class="bat" id="bat" src="img/ina.webp" alt="IA guardiana: murciélaga morada con gafas y parka verde">
+    </div>
+    <div>
+      <div class="who"><span id="dname">MURCI.exe</span> · IA guardiana del sistema</div>
+      <p id="say" aria-live="polite"></p>
+    </div>
+  </div>
+</div>
+
+<style>
+main{padding:0 0 30px}
+.lay{display:grid;grid-template-columns:250px minmax(0,1fr) 290px;gap:16px;align-items:start}
+@media(max-width:1050px){.lay{grid-template-columns:230px minmax(0,1fr)}.side{grid-column:1/-1}}
+@media(max-width:700px){.lay{grid-template-columns:minmax(0,1fr)}.qh{order:3}.side{order:4}}
+.lbl{font:700 15px var(--ui);letter-spacing:1px;margin:0 0 8px}
+.qhl{display:grid;gap:8px}
+.q{display:flex;align-items:center;gap:10px;padding:7px 12px;background:rgba(20,10,30,.88);border:1px solid var(--line);transform:skewX(-8deg)}
+.q>*{transform:skewX(8deg)}
+.q .n{flex:1;line-height:1.1}
+.q .n b{display:block;font-weight:600;font-size:17px}
+.q .n small{font:11px var(--mono);border:1px solid currentColor;padding:0 4px;color:var(--dim)}
+.q .c{font:700 22px var(--ui)}
+.q .c::after{content:"]";color:var(--dim);margin-left:2px;font-weight:500}
+.q.now{border-color:var(--li);background:rgba(198,164,255,.14);box-shadow:0 0 14px rgba(198,164,255,.3)}
+.q.now small{color:var(--li)}
+.q.ok{opacity:.6}.q.ok small{color:var(--li)}
+.q.lk{background:rgba(90,20,60,.4);border-color:rgba(255,95,174,.5)}.q.lk small,.q.lk .c{color:var(--pkT)}
+</style>
+<main class="wrap">
+  <div class="lay">
+    <aside class="qh">
+      <h2 class="lbl">QUICKHACKS DISPONIBLES:</h2>
+      <div class="qhl" id="qhl"></div>
+    </aside>
+
+<style>
+.desc{border:1px solid var(--li);background:rgba(18,8,28,.9);padding:12px 14px}
+.desc h2{font-size:clamp(24px,3vw,30px)}
+.desc .ty{display:inline-block;font:12px var(--mono);border:1px solid var(--li);color:var(--li);padding:0 6px;margin:4px 0 6px}
+.desc p{margin:0;color:var(--pkT);font-weight:600}
+.term{margin-top:12px;background:rgba(10,4,16,.94);border:1px solid rgba(255,95,174,.6);box-shadow:0 0 30px rgba(255,95,174,.12)}
+.tbar{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;background:var(--pkA);font:13px var(--mono);color:var(--pkT)}
+.log{font:14px/1.6 var(--mono);color:var(--dim);padding:10px 12px 0;max-height:150px;overflow-y:auto}
+.log div{white-space:pre-wrap}
+.log .g{color:var(--li)}.log .b{color:var(--bad)}.log .y{color:var(--pkT)}
+.inp{display:flex;gap:8px;padding:6px 12px 10px;align-items:flex-start}
+.inp span{font:16px/1.5 var(--mono);color:var(--pk);padding-top:8px}
+textarea{flex:1;min-height:76px;resize:vertical;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font:16px/1.5 var(--mono);padding:8px 0;caret-color:var(--pk)}
+textarea:focus{outline:none;border-color:var(--li)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 10px}
+.chip{font:14px var(--mono);background:var(--liA);color:var(--li);border:1px solid var(--line);padding:6px 9px;min-height:38px}
+.chip:active{background:var(--pk);color:#fff}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{min-height:44px;padding:0 18px;border:1px solid var(--pk);background:var(--pk);color:#fff;font-weight:700;font-size:17px;letter-spacing:.5px}
+.btn.gh{background:rgba(14,6,22,.9);color:var(--li);border-color:var(--line)}
+.res{margin-top:12px;overflow-x:auto;max-height:280px}
+table{border-collapse:collapse;font:14px var(--mono);width:100%;background:rgba(12,5,18,.85)}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;white-space:nowrap}
+th{color:var(--pk);background:var(--pkA)}
+.sch{margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.tb{font:13px var(--mono);background:var(--liA);border:1px solid rgba(198,164,255,.35);padding:8px}
+.tb b{color:#fff;display:block;font-size:14px}
+.tb i{color:var(--li);font-style:normal}
+</style>
+    <section>
+      <div class="desc cut" id="mis">
+        <h2 id="mt"></h2>
+        <span class="ty" id="lv"></span>
+        <p id="mm"></p>
+      </div>
+      <div class="term cut">
+        <div class="tbar"><span>cyberdeck://consola_sql</span><span id="st">arrancando…</span></div>
+        <div class="log" id="log" aria-live="polite"></div>
+        <div class="inp"><span>&gt;</span><textarea id="sql" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Consulta SQL" placeholder="escribe tu consulta…"></textarea></div>
+        <div class="chips" id="chips"></div>
+      </div>
+      <div class="acts">
+        <button class="btn" id="run">EJECUTAR</button>
+        <button class="btn gh" id="hint">Preguntar a la IA</button>
+        <button class="btn gh" id="solb" hidden>Hacer trampa</button>
+        <button class="btn gh" id="clr">Borrar</button>
+      </div>
+      <div class="res" id="res"></div>
+      <div class="sch" id="tabs"></div>
+    </section>
+
+<style>
+.side .lbl small{display:block;font:12px var(--mono);color:var(--dim);letter-spacing:0;margin-top:2px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(max-width:1050px) and (min-width:701px){.cards{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.card{position:relative;aspect-ratio:4/3;border:1px solid rgba(255,95,174,.45);overflow:hidden;background:var(--pkA)}
+.card::before{content:"";position:absolute;inset:6px 6px auto;height:6px;background:rgba(255,95,174,.5)}
+.card img{width:100%;height:100%;object-fit:cover;display:block;position:relative}
+.card.ok{border-color:var(--li)}
+.card .lk{position:absolute;inset:16px 8px 8px;display:grid;place-items:center;font:12px var(--mono);color:var(--pkT);text-align:center;background:repeating-linear-gradient(0deg,rgba(255,156,205,.16) 0 2px,transparent 2px 8px)}
+.card .cap{position:absolute;left:0;right:0;bottom:0;padding:4px 6px;font-size:13px;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.card button{position:absolute;inset:0;background:none;border:0}
+</style>
+    <aside class="side">
+      <h2 class="lbl">ARCHIVOS EXTRAÍDOS <small>fotos de ejemplo</small></h2>
+      <div class="cards" id="cards"></div>
+    </aside>
+  </div>
+</main>
+
+<style>
+#fin{display:none;padding:10px 16px 50px}
+#fin.on{display:block}
+.fin{border-top:1px solid var(--pk);padding-top:24px}
+.fin h2{font-size:clamp(34px,6vw,52px)}
+.fin h2 b{color:var(--pk);text-shadow:0 0 20px rgba(255,95,174,.5)}
+.fin p{max-width:62ch}
+.er{margin-top:16px;background:rgba(12,5,18,.92);border:1px solid var(--li);padding:10px;overflow-x:auto}
+.er svg{display:block;width:100%;min-width:620px;height:auto}
+.er .s{fill:none;stroke:var(--li);stroke-width:2}
+.er .r{fill:rgba(255,95,174,.18);stroke:var(--pk);stroke-width:2}
+.er .e{fill:rgba(198,164,255,.12);stroke:var(--li);stroke-width:2}
+.er .a{fill:#0b0611;stroke:var(--pkT);stroke-width:1.5}
+.er text{font-family:'Share Tech Mono',monospace;fill:#fbf4ff;font-size:16px;text-anchor:middle;dominant-baseline:middle}
+.er .ct{fill:var(--pkT);font-size:19px}
+.er .tt{font-family:'Rajdhani',sans-serif;font-weight:700;font-size:20px}
+.er .pk{text-decoration:underline}
+#fin.on .er .s{stroke-dasharray:400;stroke-dashoffset:400;animation:dr 1.6s ease-out forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+</style>
+<section id="fin" class="wrap">
+  <div class="fin">
+    <div class="tg0">&gt; núcleo abierto · modelo de datos extraído</div>
+    <h2>Feliz cumpleaños, <b id="nom2">Ina</b></h2>
+    <p id="fmsg"></p>
+    <style>.qm{margin-top:26px;font:14px var(--mono);color:var(--li);overflow-wrap:anywhere}.qm b{color:var(--pk);font-weight:400}#msgs{margin-top:8px;max-height:none}#msgs td{white-space:normal;vertical-align:top}#msgs td:first-child{width:1%;white-space:nowrap;color:var(--pk);font-weight:700}#msgs td:last-child{font-family:var(--ui);font-size:17px;color:var(--ink);min-width:220px}</style>
+    <div class="er cut">
+      <svg viewBox="0 0 1000 520" role="img" aria-label="Modelo entidad-relación: PERSONA aparece en FOTO (N:M), FOTO tomada en LUGAR (N:1) y PERSONA es amiga de PERSONA (N:M)">
+        <line class="s" x1="210" y1="260" x2="250" y2="260"/><line class="s" x1="410" y1="260" x2="470" y2="260"/>
+        <line class="s" x1="620" y1="260" x2="660" y2="260"/><line class="s" x1="800" y1="260" x2="830" y2="260"/>
+        <line class="s" x1="90" y1="290" x2="55" y2="430"/><line class="s" x1="180" y1="290" x2="215" y2="430"/>
+        <line class="s" x1="95" y1="168" x2="110" y2="230"/><line class="s" x1="200" y1="168" x2="175" y2="230"/>
+        <line class="s" x1="480" y1="158" x2="500" y2="230"/><line class="s" x1="565" y1="128" x2="545" y2="230"/><line class="s" x1="655" y1="158" x2="595" y2="230"/>
+        <line class="s" x1="545" y1="290" x2="545" y2="362"/>
+        <line class="s" x1="870" y1="158" x2="880" y2="230"/><line class="s" x1="905" y1="362" x2="905" y2="290"/>
+        <rect class="e" x="60" y="230" width="150" height="60"/><text class="tt" x="135" y="260">PERSONA</text>
+        <rect class="e" x="470" y="230" width="150" height="60"/><text class="tt" x="545" y="260">FOTO</text>
+        <rect class="e" x="830" y="230" width="150" height="60"/><text class="tt" x="905" y="260">LUGAR</text>
+        <polygon class="r" points="330,220 410,260 330,300 250,260"/><text x="330" y="260">APARECE_EN</text>
+        <polygon class="r" points="730,220 800,260 730,300 660,260"/><text x="730" y="260">TOMADA_EN</text>
+        <polygon class="r" points="135,390 215,430 135,470 55,430"/><text x="135" y="430">ES_AMIGO_DE</text>
+        <line class="s" x1="148" y1="98" x2="140" y2="230"/><ellipse class="a" cx="148" cy="78" rx="50" ry="20"/><text x="148" y="78">mensaje</text>
+        <ellipse class="a" cx="95" cy="150" rx="55" ry="20"/><text class="pk" x="95" y="150">id_persona</text>
+        <ellipse class="a" cx="200" cy="150" rx="45" ry="20"/><text x="200" y="150">nombre</text>
+        <ellipse class="a" cx="480" cy="140" rx="45" ry="20"/><text class="pk" x="480" y="140">id_foto</text>
+        <ellipse class="a" cx="565" cy="110" rx="45" ry="20"/><text x="565" y="110">titulo</text>
+        <ellipse class="a" cx="655" cy="140" rx="45" ry="20"/><text x="655" y="140">fecha</text>
+        <ellipse class="a" cx="545" cy="382" rx="50" ry="20"/><text x="545" y="382">archivo</text>
+        <ellipse class="a" cx="870" cy="140" rx="50" ry="20"/><text class="pk" x="870" y="140">id_lugar</text>
+        <ellipse class="a" cx="905" cy="382" rx="45" ry="20"/><text x="905" y="382">nombre</text>
+        <text class="ct" x="230" y="242">N</text><text class="ct" x="445" y="242">M</text>
+        <text class="ct" x="640" y="242">N</text><text class="ct" x="815" y="242">1</text>
+        <text class="ct" x="58" y="350">N</text><text class="ct" x="212" y="350">M</text>
+        <text x="135" y="500" style="fill:#ff5fae" id="pair">(Ina ↔ Hugo)</text>
+      </svg>
+    </div>
+    <div class="qm"><b>&gt;</b> <span id="mq"></span></div>
+    <div class="res" id="msgs"></div>
+  </div>
+</section>
+
+<style>
+#dlg{position:fixed;inset:0;z-index:50;display:none;place-items:center;background:rgba(6,2,10,.84);padding:16px}
+#dlg.on{display:grid}
+.box{position:relative;width:min(700px,100%);max-height:100%;overflow:auto;background:rgba(36,10,34,.94);border:1px solid var(--pk);box-shadow:0 0 40px rgba(255,95,174,.35);animation:pop .35s steps(4)}
+@keyframes pop{0%{transform:scale(.6,.05);opacity:0}60%{transform:scale(1.03,.3)}100%{transform:none;opacity:1}}
+.box .hb{display:flex;justify-content:space-between;padding:6px 12px;background:var(--pk);color:#fff;font:14px var(--mono)}
+.box .in{padding:14px}
+.box h3{font-size:clamp(24px,3.6vw,32px);margin:0 0 10px}
+.box img{width:100%;display:block;border:1px solid var(--li);animation:dc 1.8s steps(9) forwards}
+.box .meta{font:14px var(--mono);color:var(--li);margin:8px 0 0}
+.box p{margin:6px 0 14px;color:#ffe0f0}
+@keyframes dc{0%{filter:blur(24px) hue-rotate(150deg) saturate(4) contrast(2)}60%{filter:blur(6px) hue-rotate(30deg)}100%{filter:none}}
+footer{border-top:1px solid var(--line);padding:14px 0 30px;color:var(--dim);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+</style>
+<div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dt">
+  <div class="box cut">
+    <div class="hb"><span>ARCHIVO EXTRAÍDO</span><span id="dn"></span></div>
+    <div class="in">
+      <h3 id="dt"></h3>
+      <img id="di" alt="">
+      <div class="meta" id="dm"></div>
+      <p id="dp"></p>
+      <button class="btn" id="dc">Continuar</button>
+    </div>
+  </div>
+</div>
+
+<footer><div class="wrap"><span>Solo SELECT. Puedes cotillear las tablas todo lo que quieras.</span><button class="btn gh" id="rst">Reiniciar brecha</button></div></footer>
+
+<script src="sql-asm.js"></script>
+<script>
+{
+// ====== EDITA AQUÍ: nombres, fotos y textos ======
+const CONFIG = {
+  ella: 'Ina',
+  yo: 'Hugo',
+  // Amigos que dejan un mensaje. Escribe el texto de cada uno entre las comillas.
+  amigos: [
+    {nombre:'Celia', mensaje:''},
+    {nombre:'Leo', mensaje:''},
+    {nombre:'Hugo', mensaje:''},
+    {nombre:'Aparka', mensaje:''},
+    {nombre:'Scooby', mensaje:''},
+    {nombre:'Makeda', mensaje:''},
+    {nombre:'Félix', mensaje:''},
+    {nombre:'Rubén', mensaje:''},
+    {nombre:'Antonio Jesús', mensaje:''},
+    {nombre:'Nico', mensaje:''},
+    {nombre:'Steven', mensaje:''}
+  ],
+  ia: 'MURCI.exe',          // nombre de la IA guardiana
+  // Exactamente 6 fotos, en el orden en que se desbloquean.
+  // fecha en formato AAAA-MM-DD; archivo = ruta de la imagen.
+  // salen (opcional): quién aparece en la foto, p. ej. salen:['Ina','Celia','Leo']. Si no se pone: Ina y Hugo.
+  fotos: [
+    {titulo:'La primera foto', fecha:'2023-10-14', lugar:'Villanueva de la Serena', archivo:'img/foto1.jpg', texto:'Aquí empezó todo.'},
+    {titulo:'Tarde de cine', fecha:'2024-03-02', lugar:'Don Benito', archivo:'img/foto2.jpg', texto:'Una película malísima y nos reímos todo el rato.'},
+    {titulo:'Excursión', fecha:'2024-07-21', lugar:'Mérida', archivo:'img/foto3.jpg', texto:'Calor de 40 grados y aun así mereció la pena.'},
+    {titulo:'Noche de juegos', fecha:'2025-01-11', lugar:'Don Benito', archivo:'img/foto4.jpg', texto:'Revancha pendiente.'},
+    {titulo:'Feria', fecha:'2025-09-06', lugar:'Villanueva de la Serena', archivo:'img/foto5.jpg', texto:'Ni idea de cómo acabamos ahí.'},
+    {titulo:'La más reciente', fecha:'2026-11-29', lugar:'Don Benito', archivo:'img/foto6.jpg', texto:'Y las que quedan.'}
+  ],
+  mensajeFinal: 'Has reventado todas las capas. Este es el modelo de la base de datos que guarda nuestros recuerdos: personas que aparecen en fotos tomadas en lugares. Que el año que viene la tabla fotos tenga muchas más filas.'
+};
+// =================================================
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const E=CONFIG.ella,Y=CONFIG.yo,F=CONFIG.fotos,IA=CONFIG.ia;
+const LUG=[...new Set(F.map(f=>f.lugar))];
+const q=s=>s.replace(/'/g,"''");
+$('nom').textContent=E;$('nom2').textContent=E;$('pair').textContent='('+E+' ↔ amigos)';const MQ="SELECT nombre, mensaje FROM personas WHERE nombre <> '"+E.replace(/'/g,"''")+"';";$('mq').textContent=MQ;$('fmsg').textContent=CONFIG.mensajeFinal;$('dname').textContent=IA;
+document.title='Brecha: archivos de '+E;
+
+let db=null,st={lvl:0,sql:'',fails:0},voz=true;
+try{const s=JSON.parse(localStorage.getItem('netrun-ina')||'null');if(s)st=Object.assign(st,s);voz=localStorage.getItem('netrun-voz')!=='0'}catch(e){}
+
+// ---------- voz ----------
+const V={es:null,en:null},canSpeak='speechSynthesis' in window;
+function loadV(){try{const vs=speechSynthesis.getVoices();V.es=vs.find(v=>/^es[-_]ES/i.test(v.lang))||vs.find(v=>/^es/i.test(v.lang))||null;V.en=vs.find(v=>/^en[-_]US/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null}catch(e){}}
+if(canSpeak){loadV();speechSynthesis.onvoiceschanged=loadV}
+function speak(t,o={}){if(!voz||!canSpeak)return;try{if(o.cut)speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t),v=o.en?V.en:V.es;if(v){u.voice=v;u.lang=v.lang}else u.lang=o.en?'en-US':'es-ES';u.pitch=o.pitch??1;u.rate=o.rate??1;speechSynthesis.speak(u)}catch(e){}}
+function setVoz(){$('voz').textContent=voz?'VOZ: SÍ':'VOZ: NO';$('voz').setAttribute('aria-pressed',voz);if(!voz&&canSpeak)try{speechSynthesis.cancel()}catch(e){}}
+$('voz').addEventListener('click',()=>{voz=!voz;try{localStorage.setItem('netrun-voz',voz?'1':'0')}catch(e){}setVoz();if(voz)speak('Voz activada',{pitch:.5,rate:.95,cut:true})});
+setVoz();
+
+// ---------- IA guardiana ----------
+const D={
+ intro:'Vaya, vaya. Alguien intenta colarse en mis archivos. Soy '+IA.replace('.exe','')+', la IA que guarda esto. Suerte, la vas a necesitar.',
+ lv:['Empieza por lo fácil: mira qué hay en la tabla fotos. Si sabes cómo, claro.','Bien. Ahora filtra. No todo el ruido es tuyo.','¿La más antigua? Ordenar no es tan difícil… creo.','Dos tablas a la vez. Aquí es donde la gente llora.','Ahora cuenta. Con los dedos no vale.','Última capa. Si rompes esta, me quedo sin trabajo.'],
+ ok:['Vale… esa ha estado bien. No te acostumbres.','Mph. Suerte de principiante.','¿Otra? Empiezas a preocuparme.','Está bien, está bien. Toma tu foto.','Mis gafas no dan crédito.'],
+ ko:['Jajaja. No.','¿Eso era SQL? Interesante.','Casi. Pero casi no descifra nada.','Prueba otra vez. Yo tengo todo el día.'],
+ err:['Error de sintaxis. Hasta yo me he mareado.','Eso ni compila. Respira y vuelve a intentarlo.'],
+ deny:'¿Tocar mis datos? En mi turno no. Aquí solo se lee.',
+ hint:'Te lo digo por pena: ',
+ cheat:'Te la escribo yo. Pero que conste que me debes una.',
+ end:'Vale, me rindo. Feliz cumpleaños, '+E+'. Tenía que proteger estos archivos… pero eran para ti desde el principio.'
+};
+let tk=0;
+function talk(t,ex='',voice=true){
+  const b=$('bat');b.setAttribute('class','bat '+ex);
+  if(ex==='lol'||ex==='meh'){$('pf').classList.remove('gl');void $('pf').offsetWidth;$('pf').classList.add('gl')}
+  const my=++tk,el=$('say');el.textContent='';let i=0;
+  const step=()=>{if(my!==tk)return;el.textContent=t.slice(0,++i);if(i<t.length)setTimeout(step,22)};step();
+  if(voice)speak(t,{pitch:1.45,rate:1.05,cut:true});
+}
+
+// ---------- fondo: murciélagos, ventanas y ping ----------
+const bg=$('bg');
+const WT=[
+ ['','l',4,12,'SELECT * FROM recuerdos\n WHERE bonito = 1;\n-- 6 filas encontradas'],
+ ['x','',78,10,'id │ archivo\n 1 │ cifrado_1.enc\n 2 │ cifrado_2.enc\n 3 │ cifrado_3.enc'],
+ ['x','l',82,62,'PERSONA ─< APARECE_EN >─ FOTO\nFOTO >─ TOMADA_EN ─1 LUGAR'],
+ ['','',3,74,'sonar: 42 kHz\ndiablillos: 4 · onis: 1\namenaza: adorable'],
+ ['x','',40,86,'UPDATE ina SET edad = edad + 1;\n-- ERROR: permiso denegado\n-- motivo: es su cumple']
+];
+const wins=WT.map(([x,c,l,t,txt])=>{const w=document.createElement('div');w.className='hw '+x+' '+c;w.style.left=l+'%';w.style.top=t+'%';w.innerHTML='<b></b><pre></pre>';bg.appendChild(w);return {p:w.querySelector('pre'),txt,i:0,wait:Math.random()*40|0}});
+setInterval(()=>{for(const w of wins){if(w.wait>0){w.wait--;continue}w.i++;if(w.i>w.txt.length+30){w.i=0;w.wait=20}w.p.textContent=w.txt.slice(0,Math.min(w.i,w.txt.length))}},70);
+// recuerdos que emergen y se desvanecen
+const MEM=[['img/m1.webp',''],['img/m2.webp',''],['img/m3.webp','fd']];
+let mi=0,side=0;
+function memory(){
+  const [src,c]=MEM[mi++%MEM.length],vw=innerWidth,vh=innerHeight,mob=vw<700;
+  const w=Math.round((mob?130:210)+Math.random()*(mob?70:140)*(c?1.4:1));
+  const e=document.createElement('div');e.className='mem '+c;
+  const half=vw/2,x=(side++%2?half:0)+Math.random()*Math.max(10,half-w),y=Math.random()*Math.max(10,vh-w*1.2);
+  e.style.cssText='left:'+Math.round(Math.min(x,vw-w))+'px;top:'+Math.round(y)+'px;width:'+w+'px';
+  e.innerHTML='<img src="'+src+'" alt=""><small>recuerdo_0x'+(Math.random()*4096|0).toString(16).toUpperCase().padStart(3,'0')+'.mem</small>';
+  bg.appendChild(e);setTimeout(()=>e.remove(),9200);
+}
+memory();setTimeout(memory,2200);setInterval(memory,4600);
+function ping(){for(let k=0;k<3;k++)setTimeout(()=>{const p=document.createElement('div');p.className='ping';document.body.appendChild(p);setTimeout(()=>p.remove(),1500)},k*220)}
+
+// ---------- niveles ----------
+const lid=LUG.indexOf(F[1].lugar)+1;
+const LV=[
+ {t:'Escaneo',ty:'Quickhack de reconocimiento',r:2,m:'Lista todos los registros de la tabla fotos. Primero hay que saber qué hay dentro.',p:'lo más básico es SELECT asterisco FROM y el nombre de la tabla.',s:'SELECT * FROM fotos;',c:'SELECT titulo FROM fotos'},
+ {t:'Filtro de nodo',ty:'Quickhack de control',r:3,m:'Quédate solo con las fotos tomadas en el lugar con id '+lid+'. El resto es ruido.',p:'añade WHERE lugar_id = '+lid+'.',s:'SELECT * FROM fotos WHERE lugar_id = '+lid+';',c:'SELECT titulo FROM fotos WHERE lugar_id='+lid},
+ {t:'Rastreo temporal',ty:'Quickhack de intrusión',r:4,m:'Localiza la foto más antigua. El sistema solo traga una fila, ni una más.',p:'ordena con ORDER BY fecha y quédate con una usando LIMIT 1.',s:'SELECT * FROM fotos ORDER BY fecha LIMIT 1;',c:'SELECT titulo FROM fotos ORDER BY fecha LIMIT 1'},
+ {t:'Puente de datos',ty:'Quickhack de enlace',r:5,m:'Saca el título de cada foto junto al nombre de su lugar. Dos tablas, un solo hackeo.',p:'usa JOIN lugares ON fotos.lugar_id = lugares.id.',s:'SELECT fotos.titulo, lugares.nombre FROM fotos JOIN lugares ON fotos.lugar_id = lugares.id;',c:'SELECT f.titulo,l.nombre FROM fotos f JOIN lugares l ON f.lugar_id=l.id'},
+ {t:'Huella biométrica',ty:'Quickhack de identificación',r:5,m:'¿En cuántas fotos aparece '+E+'? Cruza aparece_en con personas y cuenta.',p:"COUNT asterisco, un JOIN con personas y WHERE personas.nombre = '"+E+"'.",s:"SELECT COUNT(*) FROM aparece_en JOIN personas ON aparece_en.persona_id = personas.id WHERE personas.nombre = '"+q(E)+"';",c:"SELECT COUNT(*) FROM aparece_en a JOIN personas p ON a.persona_id=p.id WHERE p.nombre='"+q(E)+"'"},
+ {t:'Volcado del núcleo',ty:'Quickhack definitivo',r:6,m:'Cuenta cuántas fotos hay en cada lugar: nombre del lugar y número de fotos. Esto abre el núcleo.',p:'JOIN con lugares, COUNT asterisco y GROUP BY lugares.nombre.',s:'SELECT lugares.nombre, COUNT(*) FROM fotos JOIN lugares ON fotos.lugar_id = lugares.id GROUP BY lugares.nombre;',c:'SELECT l.nombre,COUNT(*) FROM fotos f JOIN lugares l ON f.lugar_id=l.id GROUP BY l.nombre'}
+];
+const N=LV.length;
+const TR=['rastreo enemigo: dormido','rastreo enemigo: en el baño','rastreo enemigo: viendo memes','rastreo enemigo: confundido','rastreo enemigo: ha dimitido','rastreo enemigo: ¿hola?','rastreo enemigo: rendido'];
+
+function save(){try{localStorage.setItem('netrun-ina',JSON.stringify(st))}catch(e){}}
+window.claude?.hot?.snapshot?.(()=>st);
+function log(t,c){const d=document.createElement('div');d.textContent='> '+t;if(c)d.className=c;$('log').appendChild(d);$('log').scrollTop=1e6}
+
+function build(){
+  db=new SQL.Database();
+  db.run(`CREATE TABLE personas(id INTEGER PRIMARY KEY, nombre TEXT, mensaje TEXT);
+    CREATE TABLE lugares(id INTEGER PRIMARY KEY, nombre TEXT);
+    CREATE TABLE fotos(id INTEGER PRIMARY KEY, titulo TEXT, fecha TEXT, lugar_id INTEGER REFERENCES lugares(id), archivo TEXT);
+    CREATE TABLE aparece_en(persona_id INTEGER REFERENCES personas(id), foto_id INTEGER REFERENCES fotos(id), PRIMARY KEY(persona_id,foto_id));`);
+  db.run('INSERT INTO personas VALUES (1,?,NULL)',[E]);
+  const AM=CONFIG.amigos.map(a=>a.nombre);if(!AM.includes(Y))AM.push(Y);
+  AM.forEach((n,i)=>db.run('INSERT INTO personas VALUES (?,?,?)',[i+2,n,'▒▒▒ cifrado hasta el núcleo ▒▒▒']));
+  const pid=n=>n===E?1:AM.indexOf(n)+2;
+  LUG.forEach((l,i)=>db.run('INSERT INTO lugares VALUES (?,?)',[i+1,l]));
+  F.forEach((f,i)=>{db.run('INSERT INTO fotos VALUES (?,?,?,?,?)',[i+1,f.titulo,f.fecha,LUG.indexOf(f.lugar)+1,'cifrado_'+(i+1)+'.enc']);[...new Set(f.salen||[E,Y])].forEach(n=>{const k=pid(n);if(k>0)db.run('INSERT INTO aparece_en VALUES (?,?)',[k,i+1])});});
+  const cols=t=>db.exec('PRAGMA table_info('+t+')')[0].values.map(r=>r[1]);
+  $('tabs').innerHTML=['fotos','lugares','personas','aparece_en'].map(t=>'<div class="tb cut"><b>'+t+'</b><i>'+cols(t).join(', ')+'</i></div>').join('');
+}
+
+// ---------- tarjetas con voz ----------
+const CH=['SELECT','*','FROM','WHERE','JOIN','ON','=',"'",',','ORDER BY','LIMIT','COUNT(*)','GROUP BY','fotos','lugares','personas','aparece_en',';'];
+const KW=new Set(['SELECT','FROM','WHERE','JOIN','ON','ORDER BY','LIMIT','GROUP BY']);
+const RD={'*':'asterisco',"'":'comilla',',':'coma',';':'punto y coma','=':'igual','COUNT(*)':'count','aparece_en':'aparece en'};
+$('chips').innerHTML=CH.map(c=>'<button class="chip" data-c="'+esc(c)+'">'+esc(c)+'</button>').join('');
+$('chips').addEventListener('click',e=>{const c=e.target.dataset?.c;if(!c)return;const t=$('sql'),a=t.selectionStart,b=t.selectionEnd,v=t.value;
+  const pre=(a>0&&!/\s$/.test(v.slice(0,a))&&!["'",',',';'].includes(c))?' ':'';const ins=pre+c+(c==="'"?'':' ');
+  t.value=v.slice(0,a)+ins+v.slice(b);t.focus();t.selectionStart=t.selectionEnd=a+ins.length;st.sql=t.value;
+  const en=KW.has(c)||c==='COUNT(*)';speak(RD[c]||c.toLowerCase(),{en,pitch:.55,rate:.95,cut:true});});
+
+let shown=false;
+function reveal(){
+  if(!db||st.lvl<N)return;
+  if(!shown){for(const a of CONFIG.amigos)db.run('UPDATE personas SET mensaje=? WHERE nombre=?',[a.mensaje||'(mensaje pendiente)',a.nombre]);
+    if(!CONFIG.amigos.some(a=>a.nombre===Y))db.run('UPDATE personas SET mensaje=? WHERE nombre=?',['(mensaje pendiente)',Y]);shown=true;}
+  const r=db.exec(MQ)[0];
+  $('msgs').innerHTML=r?'<table><thead><tr>'+r.columns.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'+r.values.map(v=>'<tr>'+v.map(c=>'<td>'+esc(c??'NULL')+'</td>').join('')+'</tr>').join('')+'</tbody></table>':'';
+}
+function render(){
+  const tot=12,on=Math.min(tot,Math.round(st.lvl/N*tot));
+  $('segs').innerHTML=Array.from({length:tot},(_,i)=>'<i class="seg'+(i<on?' on':'')+'"></i>').join('');
+  $('ramn').textContent=on+'/'+tot;
+  $('trace').textContent=TR[Math.min(st.lvl,TR.length-1)];
+  $('qhl').innerHTML=LV.map((l,i)=>{const k=i<st.lvl?'ok':i===st.lvl?'now':'lk';const tag=k==='ok'?'Ejecutado':k==='now'?'Listo':'RAM insuficiente';
+    return '<div class="q '+k+'"><div class="n"><b>'+esc(l.t)+'</b><small>'+tag+'</small></div><span class="c">'+l.r+'</span></div>'}).join('')+
+    '<div class="q '+(st.lvl>=N?'ok':'lk')+'"><div class="n"><b>Extraer modelo</b><small>'+(st.lvl>=N?'Ejecutado':'Bloqueado')+'</small></div><span class="c">?</span></div>';
+  $('cards').innerHTML=F.map((f,i)=>i<st.lvl?'<div class="card ok"><img src="'+esc(f.archivo)+'" alt="'+esc(f.titulo)+'"><div class="cap">'+esc(f.titulo)+'</div><button data-i="'+i+'" aria-label="Ver '+esc(f.titulo)+'"></button></div>':'<div class="card"><div class="lk">archivo_'+(i+1)+'.enc<br>cifrado</div></div>').join('');
+  if(st.lvl>=N){reveal();$('mt').textContent='Sistema reventado';$('lv').textContent='Todo ejecutado';$('mm').textContent='Baja para ver lo que había en el núcleo. Puedes seguir lanzando consultas por diversión.';$('fin').classList.add('on');$('hint').hidden=true;$('solb').hidden=true;}
+  else{const l=LV[st.lvl];$('mt').textContent=l.t;$('lv').textContent=l.ty+' · '+(st.lvl+1)+'/'+N;$('mm').textContent=l.m;$('hint').hidden=false;$('solb').hidden=st.fails<2;$('fin').classList.remove('on');}
+}
+$('cards').addEventListener('click',e=>{const i=e.target.dataset?.i;if(i!=null)show(+i,false)});
+
+function same(u,x){
+  const uv=u?u.values:[],xv=x?x.values:[];
+  if(uv.length!==xv.length)return 'rows';
+  const used=new Set();
+  for(const r of xv){const k=uv.findIndex((ur,j)=>!used.has(j)&&r.every(v=>ur.some(w=>String(w)===String(v))));if(k<0)return 'vals';used.add(k);}
+  return 'ok';
+}
+function table(r){
+  if(!r){$('res').innerHTML='';log('0 filas. aquí no hay nada','y');return}
+  $('res').innerHTML='<table><thead><tr>'+r.columns.map(c=>'<th>'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'+r.values.map(v=>'<tr>'+v.map(c=>'<td>'+esc(c??'NULL')+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+}
+
+function run(){
+  if(!db)return;
+  const raw=$('sql').value;let s=raw.trim().replace(/;\s*$/,'');st.sql=raw;
+  if(!s){talk('No leo mentes. Escribe algo.','meh');return}
+  log(s.replace(/\s+/g,' '),'');
+  if(!/^(select|with)\b/i.test(s)){log('ACCESO DENEGADO: solo lectura','b');talk(D.deny,'meh');fail();return}
+  if(s.includes(';')){log('una consulta cada vez','b');talk('Una consulta cada vez, no te emociones.','meh');fail();return}
+  let r;
+  try{r=db.exec(s)[0]}catch(e){log('ERROR: '+e.message,'b');$('res').innerHTML='';talk(pick(D.err),'lol');fail();return}
+  table(r);
+  if(st.lvl>=N){log('consulta ejecutada','g');return}
+  const x=db.exec(LV[st.lvl].c)[0],v=same(r,x);
+  if(v==='ok'){const i=st.lvl;st.lvl++;st.fails=0;st.sql='';save();log(LV[i].t.toLowerCase()+' ejecutado','g');
+    speak('Acceso concedido',{pitch:.4,rate:.9,cut:true});ping();
+    setTimeout(()=>{const ln=pick(D.ok);talk(ln,'meh',false);speak(ln,{pitch:1.45,rate:1.05});show(i,true)},650);}
+  else{log(v==='rows'?'devuelve '+(r?r.values.length:0)+' fila(s); el sistema espera '+(x?x.values.length:0):'los datos no cuadran con lo que pide el sistema','y');talk(pick(D.ko),'lol');fail();}
+}
+function fail(){st.fails++;save();if(st.lvl<N){$('solb').hidden=st.fails<2;if(st.fails===2)log('ya puedes hacer trampa. no se lo diré a nadie','y')}}
+
+let after=false;
+function show(i,fresh){
+  const f=F[i];after=fresh;
+  $('dn').textContent='archivo_'+(i+1)+'.enc → descifrado';
+  $('dt').textContent=f.titulo;$('di').src=f.archivo;$('di').alt=f.titulo;$('dm').textContent=f.fecha.split('-').reverse().join('/')+' · '+f.lugar;$('dp').textContent=f.texto;
+  const im=$('di');im.style.animation='none';im.offsetWidth;im.style.animation='';
+  $('dc').textContent=fresh?(i===N-1?'Abrir el núcleo':'Siguiente quickhack'):'Cerrar';
+  $('dlg').classList.add('on');$('dc').focus();
+}
+function close(){$('dlg').classList.remove('on');$('sql').value='';$('res').innerHTML='';render();
+  if(after){if(st.lvl>=N){log('núcleo abierto','g');talk(D.end,'happy');ping();$('fin').scrollIntoView({behavior:'smooth'})}else{log('nuevo quickhack disponible: '+LV[st.lvl].t.toLowerCase(),'y');talk(D.lv[st.lvl],'');window.scrollTo({top:0,behavior:'smooth'})}}}
+$('dc').addEventListener('click',close);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('dlg').classList.contains('on'))close()});
+$('run').addEventListener('click',run);
+$('sql').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();run()}});
+$('sql').addEventListener('input',()=>{st.sql=$('sql').value});
+$('hint').addEventListener('click',()=>{if(st.lvl<N)talk(D.hint+LV[st.lvl].p,'meh')});
+$('solb').addEventListener('click',()=>{if(st.lvl<N){$('sql').value=LV[st.lvl].s;st.sql=LV[st.lvl].s;talk(D.cheat,'meh')}});
+$('clr').addEventListener('click',()=>{$('sql').value='';$('res').innerHTML='';st.sql=''});
+$('rst').addEventListener('click',()=>{st={lvl:0,sql:'',fails:0};shown=false;if(db)build();$('msgs').innerHTML='';save();$('sql').value='';$('res').innerHTML='';$('log').innerHTML='';render();talk(D.intro,'');scrollTo({top:0,behavior:'smooth'})});
+$('pf').addEventListener('click',()=>{talk(pick(['¿Qué miras? Concéntrate.','No me toques las orejas.','Sí, las gafas son de verdad.']),'meh')});
+
+function start(d){
+  if(d&&typeof d.lvl==='number')st=Object.assign(st,d);
+  $('sql').value=st.sql||'';
+  render();
+  talk(st.lvl>=N?D.end:st.lvl===0?D.intro:D.lv[st.lvl],st.lvl>=N?'happy':'',false);
+  log('conectando al servidor de recuerdos de '+E+'…');
+  initSqlJs().then(S=>{window.SQL=S;build();reveal();$('st').textContent='online';log('conexión establecida. 6 capas de ICE detectadas','g')}).catch(e=>{$('st').textContent='error';log('no se pudo cargar el motor SQL: '+e.message,'b')});
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
