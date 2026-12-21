@@ -278,11 +278,11 @@ const CONFIG={
   clave:"21122006",              // contraseña de regalo.enc
   pista:"Una fecha que conoces bien. 8 números, sin barras.",
   recompensa:1500000000,         // recompensa del cartel, en berries
-  carta:`Esta web la he hecho para ti, así que cualquier bug es un regalo extra.
-
-Gracias por aguantarme en clase, en el proyecto y en las ranked. Que este año tengas buenas notas, partidas sin trolls y un Almacén Digital que compile a la primera.
-
-Disfruta tu día.`,
+  cartaTitulo:"Feliz cumpleaños, Felipe:",
+  carta:`Hemos hecho esta web con cariño y detalle para tí, por lo que disfrútala.
+Gracias por todos los momentos, las risas y los piques. Que este año Claude te carree parte del curso, que sigas creciendo como gran amigo que eres, y que Encarna no te ponga una sola queja más.
+Disfruta de lo que tú mismo consigues, campeón.`,
+  cartaFirma:"-Tu clase ♥",
   // Felicitaciones del "correo": una entrada por persona
   correos:[
     {de:"Celia",foto:"avatars/celia.jpg",texto:""},
@@ -442,7 +442,7 @@ function openLock(){
     term.style.color='';inp.disabled=true;
     const lines=['> conectando con regalo.enc…','> rompiendo ICE… ok','> descifrando capa 1/3… ok','> descifrando capa 2/3… ok','> descifrando capa 3/3… ok','> ACCESO CONCEDIDO'];
     for(let i=0;i<lines.length;i++){term.textContent+=(i?'\n':'')+lines[i];bar.style.width=((i+1)/lines.length*100)+'%';await new Promise(r=>setTimeout(r,420))}
-    const l=document.createElement('div');l.className='letter';l.innerHTML=`<b>Feliz cumpleaños, ${N}.</b>${esc(CONFIG.carta)}\n\n— ${esc(CONFIG.de)}`;
+    const l=document.createElement('div');l.className='letter';l.innerHTML=`<b>${esc(CONFIG.cartaTitulo)}</b>${esc(CONFIG.carta)}\n\n${esc(CONFIG.cartaFirma)}`;
     z.appendChild(l);l.scrollIntoView({behavior:'smooth',block:'start'});confetti();
   };
 }
