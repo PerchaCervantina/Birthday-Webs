@@ -310,6 +310,8 @@ const CONFIG = {
     {nombre:'Steven', mensaje:''},
     {nombre:'Alberto', mensaje:''}
   ],
+  // Personas que salen en fotos pero no dejan mensaje
+  otros: ['Josema','Antonio','Izan'],
   ia: 'MURCI.exe',          // nombre de la IA guardiana
   // Exactamente 6 fotos, en el orden en que se desbloquean.
   // fecha en formato AAAA-MM-DD; archivo = ruta de la imagen.
@@ -318,7 +320,7 @@ const CONFIG = {
     {titulo:'Modo manga', fecha:'2023-10-14', lugar:'Por confirmar', archivo:'img/foto1.jpg', texto:'Aquí empezó todo.', salen:['Makeda','Ina','Scooby']},
     {titulo:'Comida en el Pomodoro', fecha:'2026-06-15', lugar:'Pomodoro (Villanueva de la Serena)', archivo:'img/foto2.jpg', texto:'Celebrando el cumple de Nico: pasta, risas y una sobremesa que no se acababa nunca.', salen:['Antonio Jesús','Leo','Ina','Celia','Félix']},
     {titulo:'Día de convención', fecha:'2026-02-21', lugar:'Por confirmar', archivo:'img/foto3.jpg', texto:'Disfraces, comida de feria y una mesa en la que no cabía nadie más.', salen:['Ina','Hugo','Antonio Jesús','Celia','Leo','Alberto']},
-    {titulo:'Noche de juegos', fecha:'2025-01-11', lugar:'Don Benito', archivo:'img/foto4.jpg', texto:'Revancha pendiente.'},
+    {titulo:'Cumple de Rubén', fecha:'2026-01-17', lugar:'Cadillac (Don Benito)', archivo:'img/foto4.jpg', texto:'El cumple de Rubén: futbolín a muerte y nadie quería soltar las barras.', salen:['Steven','Josema','Antonio','Izan','Antonio Jesús','Nico','Ina','Rubén']},
     {titulo:'Feria', fecha:'2025-09-06', lugar:'Villanueva de la Serena', archivo:'img/foto5.jpg', texto:'Ni idea de cómo acabamos ahí.'},
     {titulo:'La más reciente', fecha:'2026-11-29', lugar:'Don Benito', archivo:'img/foto6.jpg', texto:'Y las que quedan.'}
   ],
@@ -332,7 +334,7 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 const E=CONFIG.ella,Y=CONFIG.yo,F=CONFIG.fotos,IA=CONFIG.ia;
 const LUG=[...new Set(F.map(f=>f.lugar))];
 const q=s=>s.replace(/'/g,"''");
-$('nom').textContent=E;$('nom2').textContent=E;$('pair').textContent='('+E+' ↔ amigos)';const MQ="SELECT nombre, mensaje FROM personas WHERE nombre <> '"+E.replace(/'/g,"''")+"';";$('mq').textContent=MQ;$('fmsg').textContent=CONFIG.mensajeFinal;$('dname').textContent=IA;
+$('nom').textContent=E;$('nom2').textContent=E;$('pair').textContent='('+E+' ↔ amigos)';const MQ='SELECT nombre, mensaje FROM personas WHERE mensaje IS NOT NULL;';$('mq').textContent=MQ;$('fmsg').textContent=CONFIG.mensajeFinal;$('dname').textContent=IA;
 document.title='Brecha: archivos de '+E;
 
 let db=null,st={lvl:0,sql:'',fails:0},voz=true;
@@ -419,8 +421,8 @@ function build(){
     CREATE TABLE fotos(id INTEGER PRIMARY KEY, titulo TEXT, fecha TEXT, lugar_id INTEGER REFERENCES lugares(id), archivo TEXT);
     CREATE TABLE aparece_en(persona_id INTEGER REFERENCES personas(id), foto_id INTEGER REFERENCES fotos(id), PRIMARY KEY(persona_id,foto_id));`);
   db.run('INSERT INTO personas VALUES (1,?,NULL)',[E]);
-  const AM=CONFIG.amigos.map(a=>a.nombre);if(!AM.includes(Y))AM.push(Y);
-  AM.forEach((n,i)=>db.run('INSERT INTO personas VALUES (?,?,?)',[i+2,n,'▒▒▒ cifrado hasta el núcleo ▒▒▒']));
+  const AM=CONFIG.amigos.map(a=>a.nombre);if(!AM.includes(Y))AM.push(Y);const NM=AM.length;(CONFIG.otros||[]).forEach(n=>{if(!AM.includes(n))AM.push(n)});
+  AM.forEach((n,i)=>db.run('INSERT INTO personas VALUES (?,?,?)',[i+2,n,i<NM?'▒▒▒ cifrado hasta el núcleo ▒▒▒':null]));
   const pid=n=>n===E?1:AM.indexOf(n)+2;
   LUG.forEach((l,i)=>db.run('INSERT INTO lugares VALUES (?,?)',[i+1,l]));
   F.forEach((f,i)=>{db.run('INSERT INTO fotos VALUES (?,?,?,?,?)',[i+1,f.titulo,f.fecha,LUG.indexOf(f.lugar)+1,'cifrado_'+(i+1)+'.enc']);[...new Set(f.salen||[E,Y])].forEach(n=>{const k=pid(n);if(k>0)db.run('INSERT INTO aparece_en VALUES (?,?)',[k,i+1])});});
