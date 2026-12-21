@@ -37,6 +37,13 @@ button{font:inherit;cursor:pointer;color:inherit}
 .ping{position:fixed;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;border:2px solid var(--li);z-index:3;pointer-events:none;animation:ping 1.4s ease-out forwards}
 @keyframes ping{to{transform:scale(220);opacity:0;border-width:.1px}}
 </style>
+<style>
+#vbg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none;filter:brightness(.7) saturate(1.3)}
+#vtint{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(11,6,17,.35),rgba(11,6,17,.72))}
+#vtint::before{content:"";position:absolute;inset:0;background:#6a2fb0;mix-blend-mode:multiply;opacity:.6}
+</style>
+<video id="vbg" autoplay muted loop playsinline preload="auto" poster="img/fondo.jpg" aria-hidden="true"><source src="img/fondo.mp4" type="video/mp4"></video>
+<div id="vtint" aria-hidden="true"></div>
 <div id="bg" aria-hidden="true"></div>
 
 <style>
@@ -372,6 +379,7 @@ const WT=[
 ];
 const wins=WT.map(([x,c,l,t,txt])=>{const w=document.createElement('div');w.className='hw '+x+' '+c;w.style.left=l+'%';w.style.top=t+'%';w.innerHTML='<b></b><pre></pre>';bg.appendChild(w);return {p:w.querySelector('pre'),txt,i:0,wait:Math.random()*40|0}});
 setInterval(()=>{for(const w of wins){if(w.wait>0){w.wait--;continue}w.i++;if(w.i>w.txt.length+30){w.i=0;w.wait=20}w.p.textContent=w.txt.slice(0,Math.min(w.i,w.txt.length))}},70);
+try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)$('vbg').pause()}catch(e){}
 // recuerdos que emergen y se desvanecen
 const MEM=[['img/m1.webp',''],['img/m2.webp',''],['img/m3.webp','fd']];
 let mi=0,side=0;
