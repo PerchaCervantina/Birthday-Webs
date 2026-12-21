@@ -172,6 +172,21 @@ h1.glitch{animation:gl .6s steps(2) 1}
 .pull{padding:4px 18px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:14px}
 .pull .btn{margin:0}
 .res{font-size:14.5px;color:#cfcad6;min-height:1.4em}.res b{color:#ffd36b}.res s{color:var(--mut)}
+.hud{position:relative;margin:8px 0 14px;font:13.5px/1.75 'JetBrains Mono',monospace;color:#d9f6ff;background:linear-gradient(180deg,#160b10f0,#0a0c12f0),repeating-linear-gradient(0deg,#ffffff06 0 1px,transparent 1px 3px);background-blend-mode:normal;border:1px solid #ff4d5e88;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px));box-shadow:inset 0 0 30px #ff4d5e1a}
+.hud::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#00000033 0 1px,transparent 1px 3px)}
+.hh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:6px 14px;border-bottom:1px solid #ff4d5e66;background:linear-gradient(90deg,#ff4d5e22,transparent)}
+.hh span{background:#f3e600;color:#0a0a0a;font-weight:700;padding:0 8px;letter-spacing:1px}
+.hh b{color:#ff6b78;font-weight:400;letter-spacing:1px}
+.hh i{margin-left:auto;font-style:normal;color:#5fc7f1aa;font-size:12px}
+.ht{padding:10px 16px 4px;min-height:2em}
+.hl{white-space:pre-wrap;overflow-wrap:anywhere}
+.hl .k{color:#ff6b78}.hl .v{color:#d9f6ff}.hl.p .v{color:var(--pink)}.hl.y .v,.hl.y .k{color:#f3e600}
+.hl.blink .v{animation:bk 1s steps(2) infinite}
+@keyframes bk{50%{opacity:.25}}
+.ht .cur{display:inline-block;width:8px;height:15px;background:var(--cyan);vertical-align:-2px;animation:bk .8s steps(2) infinite}
+.hb{height:4px;margin:6px 16px 12px;background:#ffffff12}.hb i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff4d5e,#f3e600);box-shadow:0 0 8px #ff4d5e;transition:width .2s}
+.hc{padding:0 16px 14px;display:none}.hud.done .hc{display:block}
+.hud .chip{font-family:inherit;border-color:#f3e60099;color:#f3e600;background:#14120a;border-radius:2px}
 .job{border:1px solid #5fc7f155;border-left:4px solid var(--cyan);border-radius:10px;padding:14px 18px;margin:6px 0 14px;background:#0c1418;font:14px/1.6 'JetBrains Mono',monospace}
 .job b{color:var(--cyan)}.job .pk{color:var(--pink)}
 .cake{margin:8px 0 14px;padding:20px;border:1px solid var(--line);border-radius:14px;background:#0f0e14;text-align:center}
@@ -340,7 +355,7 @@ const R={
  creative:`<p>Te he escrito algo:</p><p><em>Entre luces de neón y lluvia en Night City,<br>alguien cumple años y no lo dice muy alto.<br>Ha cruzado su Grand Line de exámenes<br>con un sombrero de paja y sueños de más.<br>Esquiva los bugs como quien lanza dagas,<br>salta de función en función sin mirar atrás.<br>Hoy el servidor se apaga a su favor:<br>feliz cumpleaños, ${N}. Sube un nivel más.</em></p>${chips([['Otra cosa: confeti','/confeti']])}`,
  onepiece:[`Luci, ¿cuál sería mi recompensa si fuera pirata?`,`<p>He hecho los cálculos. Con los delitos acumulados este año (arreglar bugs a las 2 de la mañana, sobrevivir a DAM y cumplir años sin pedir permiso), la Marina ha actualizado tu cartel:</p>${wanted()}<p>Y ya sabemos por qué la recompensa es tan alta. Te comiste esta fruta:</p><div class="fruit w"><header><img class="fi" src="fruta.png" alt="Gacha Gacha no Mi"><div><b>Gacha Gacha no Mi</b><span>Fruta del Diablo · Paramecia · usuario: ${N}</span></div></header><p class="in">Permite invocar cápsulas gacha y decidir, más de lo que debería, qué sale dentro. Debilidad: el mar, como todas. Y las pocas tiradas que no le salen a la primera.</p><div class="ab"><kbd>%</kbd><div><b>Probabilidades rotas</b><p>El RNG del mundo real se dobla a su favor. Apuestas, sorteos, gachas: donde los demás sacan comunes, a él le salen las de cinco estrellas. La Marina todavía no se lo explica.</p></div></div><div class="ab"><kbd>⌖</kbd><div><b>Manos de veterano</b><p>No todo es suerte. A cada tirada le suma reflejos de jugador de toda la vida: sabe cuándo tirar, cuándo guardar y cómo exprimir hasta el último recurso de la partida.</p></div></div><div class="ab"><kbd>✚</kbd><div><b>Cápsulas de apoyo</b><p>Lo raro que saca no se lo queda. Invoca cápsulas que dan ventaja a sus aliados, y aparece justo cuando alguien de la tripulación necesita un cable.</p></div></div><div class="ab"><kbd>◎</kbd><div><b>Leer el mapa</b><p>Es un oyente de diez. Antes de lanzar la siguiente tirada, escucha y sabe qué necesita cada compañero. Por eso sus cápsulas casi nunca fallan.</p></div></div><div class="pull"><button class="btn gacha">Tirar cápsula</button><div class="res" aria-live="polite">Probabilidad de ★★★★★: <s>0,6%</s> <b>100%</b></div></div></div>`],
  katarina:[`Si fuera campeón de LoL, ¿cómo sería mi kit?`,`<p>Análisis completado. Tu ficha de campeón:</p><div class="champ w"><header><b>${N}</b><span>El Cumpleañero Imparable · Asesino / Mid</span></header><div class="ab"><kbd>P</kbd><div><b>Cid Pancheador</b><p>Al hacer un golpe crítico, tiene un 60% de invocar a una mariquita dominicana en contra de Latinoamérica, que se lanza contra el rival y lo silencia 0,5 s.</p></div></div><div class="ab"><kbd>Q</kbd><div><b>Ostia, no sé conducir!</b><p>Un coche emerge y atropella al rival haciendo que retroceda, costándole un 10% de vida al usuario que se cura al golpear.</p></div></div><div class="ab"><kbd>W</kbd><div><b>Onde' está mi gordito??</b><p>Se teletransporta al aliado más cercano, aportándole un escudo del 20% de su vida máxima a él y al aliado.</p></div></div><div class="ab"><kbd>E</kbd><div><b>Salto de línea</b><p>Se teletransporta a cualquier pupitre del aula y golpea a quien esté cerca.</p></div></div><div class="ab"><kbd>R</kbd><div><b>Lluvia de Jagger</b><p>Llama a un avión pilotado por un Mangu borracho agente del Mosad fumigando el campo con Jagger, ralentizando y confundiendo a los enemigos.</p></div></div></div><p>Combo recomendado: <code>E → R → irse a celebrar</code>. Main asegurado.</p>`],
- cyber:[`Luci, llévame a la luna.`,`<p>La luna tendrá que esperar. Antes tienes un contrato:</p><div class="job w"><b>// CONTRATO · CUMPLEAÑOS</b><br>Cliente: <span class="pk">Tu clase</span><br>Objetivo: recuperar <b>regalo.enc</b> de la Library<br>Seguridad: contraseña · ICE nivel bajo<br>Recompensa: lo que hay dentro</div><p>Cuando estés listo, entra a hackearlo.</p>${chips([['Hackear regalo.enc','/hackear']])}`],
+ cyber:[`Luci, llévame a la luna.`,`<p>La luna tendrá que esperar. Antes tienes un contrato:</p><div class="hud w" data-l='[["NODO","NIGHT_CITY_NET · conexión estable",""],["CANAL","cifrado · 2 saltos",""],["",">> NUEVO CONTRATO RECIBIDO","y"],["CLIENTE","Tu clase","p"],["OBJETIVO","recuperar regalo.enc",""],["UBICACIÓN","Library · sector 21-12",""],["SEGURIDAD","contraseña · ICE nivel bajo",""],["RIESGO","mínimo · es tu cumpleaños",""],["RECOMPENSA","lo que hay dentro","p"],["ESTADO","[ PENDIENTE DE ACEPTAR ]","y blink"]]'><div class="hh"><span>CONTRATO</span><b>// CUMPLEAÑOS_${E}</b><i>ID 21-12-2006</i></div><div class="ht"></div><div class="hb"><i></i></div><div class="hc">${chips([['Aceptar y hackear regalo.enc','/hackear']]).replace('chips w','chips')}</div></div>`],
  manga:[`Hazme un resumen del manga.`,`<p><strong>Resumen de "${N}", volumen ${E}:</strong></p><ul><li><strong>Arco inicial:</strong> los primeros años. Relleno de calidad, nadie lo salta.</li><li><strong>Arco DAM:</strong> aparecen Java, SQL y un compañero llamado ${esc(CONFIG.de)}. Se forma la alianza del Almacén Digital.</li><li><strong>Arco actual:</strong> cumpleaños. Velas, tarta y un archivo cifrado.</li></ul><p><strong>Próximo capítulo:</strong> aún no está escrito. Spoiler: pinta bien.</p>`],
  study:[`¿Qué estudio hoy?`,`<p>Nada. Hoy estudiar está <span class="pk">oficialmente desactivado</span>.</p><p>Mañana te hago un plan de repaso, prometido. Hoy toca:</p>${chips([['Velas','/velas'],['Confeti','/confeti'],['Regalo','/regalo']])}`]
 };
@@ -392,6 +407,23 @@ async function reply(html,after){
   if(after)after(b);
 }
 function bind(b){
+  b.querySelectorAll('.hud').forEach(h=>{
+    if(h._t)return;h._t=1;
+    const L=JSON.parse(h.dataset.l),o=h.querySelector('.ht'),bar=h.querySelector('.hb i');
+    const fast=matchMedia('(prefers-reduced-motion: reduce)').matches||h.closest('[data-restored]');
+    const fmt=([k,v,c])=>({c,txt:(k?(k+' ').padEnd(13,'.')+' ':'')+v,html:(k?`<span class="k">${esc((k+' ').padEnd(13,'.'))}</span> `:'')+`<span class="v">${esc(v)}</span>`});
+    o.innerHTML='';let i=0;
+    const line=()=>{
+      bar.style.width=(i/L.length*100)+'%';
+      if(i>=L.length){h.classList.add('done');down();return}
+      const f=fmt(L[i]),d=document.createElement('div');d.className='hl '+(f.c||'');o.appendChild(d);
+      if(fast){d.innerHTML=f.html;i++;return line()}
+      let j=0;const cur='<span class="cur"></span>';
+      const tick=()=>{j+=2;d.innerHTML=esc(f.txt.slice(0,j))+cur;if(j<f.txt.length){setTimeout(tick,16)}else{d.innerHTML=f.html;i++;down();setTimeout(line,f.c&&f.c.includes('y')?260:110)}};
+      tick();
+    };
+    setTimeout(line,250);
+  });
   b.querySelectorAll('.bounty').forEach(el=>{const to=+el.dataset.to,t0=performance.now();const f=t=>{const p=Math.min((t-t0)/1800,1);el.textContent=Math.round(to*(1-(1-p)**3)).toLocaleString('es-ES');if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
 }
 function startChat(){show('chat');$('#chat').innerHTML='';log=[]}
@@ -513,7 +545,7 @@ $('#info').onclick=()=>toast('Excepto hoy: que es tu cumpleaños está verificad
 /* ---------- guardar estado al recargar ---------- */
 function save(){window.claude?.hot?.snapshot?.(()=>({log}))}
 function start(d){
-  if(d&&d.log&&d.log.length){show('chat');for(const [r,h] of d.log){const m=add(r,h);if(r==='a'){m.querySelectorAll('.w').forEach(w=>w.classList.add('show'));bind(m)}}}
+  if(d&&d.log&&d.log.length){show('chat');for(const [r,h] of d.log){const m=add(r,h);if(r==='a'){m.dataset.restored=1;m.querySelectorAll('.w').forEach(w=>w.classList.add('show'));bind(m)}}}
 }
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
