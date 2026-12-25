@@ -16,6 +16,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 :focus-visible{outline:2px solid var(--pk);outline-offset:2px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px;position:relative;z-index:2}
 .cut{clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
+[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -320,7 +321,7 @@ const CONFIG = {
     {titulo:'Noche en casa', fecha:'2026-11-15', lugar:'Por confirmar', archivo:'img/foto1.jpg', texto:'El salón lleno, peluches de por medio y nadie quería irse a casa.'},
     {titulo:'Archivo de vídeo', fecha:'2026-03-01', lugar:'Por confirmar', archivo:'img/foto2.mp4', texto:'Esto había que guardarlo para la posteridad.'},
     {titulo:'Día de convención', fecha:'2026-02-21', lugar:'Por confirmar', archivo:'img/foto3.jpg', texto:'Disfraces, comida de feria y una mesa en la que no cabía nadie más.', salen:['Ina','Hugo','Antonio Jesús','Celia','Leo','Alberto']},
-    {titulo:'Cumple de Rubén', fecha:'2026-01-17', lugar:'Cadillac (Don Benito)', archivo:'img/foto4.jpg', texto:'El cumple de Rubén: futbolín a muerte y nadie quería soltar las barras.', salen:['Steven','Josema','Antonio','Izan','Antonio Jesús','Nico','Ina','Rubén']},
+    {titulo:'Comida en el Pomodoro', fecha:'2026-06-15', lugar:'Pomodoro (Villanueva de la Serena)', archivo:'img/foto4.jpg', texto:'Celebrando el cumple de Nico: pasta, risas y una sobremesa que no se acababa nunca.'},
     {titulo:'Modo amenaza', fecha:'2026-10-20', lugar:'Por confirmar', archivo:'img/foto5.jpg', texto:'Esa mirada cuando le dices que su consulta tiene un error.', salen:['Ina']},
     {titulo:'Todos nuestros recuerdos', fecha:'2026-12-25', lugar:'Varios sitios', archivo:'img/foto6.jpg', texto:'Un año entero en una sola imagen. Y las que quedan.', salen:['Ina','Celia','Leo','Hugo','Aparka','Scooby','Makeda','Félix','Rubén','Antonio Jesús','Nico','Steven','Alberto']}
   ],
