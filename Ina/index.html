@@ -222,7 +222,7 @@ th{color:var(--pk);background:var(--pkA)}
     <div class="tg0">&gt; núcleo abierto · modelo de datos extraído</div>
     <h2>Feliz cumpleaños, <b id="nom2">Ina</b></h2>
     <p id="fmsg"></p>
-    <style>.qm{margin-top:26px;font:14px var(--mono);color:var(--li);overflow-wrap:anywhere}.qm b{color:var(--pk);font-weight:400}#msgs{margin-top:8px;max-height:none}#msgs td{white-space:normal;vertical-align:top}#msgs td:first-child{width:1%;white-space:nowrap;color:var(--pk);font-weight:700}#msgs td:last-child{font-family:var(--ui);font-size:17px;color:var(--ink);min-width:220px}</style>
+    <style>.qm{margin-top:26px;font:14px var(--mono);color:var(--li);overflow-wrap:anywhere}.qm b{color:var(--pk);font-weight:400}#msgs{margin-top:8px;max-height:none}#msgs td{white-space:normal;vertical-align:top}#msgs td:first-child{width:1%;white-space:nowrap;color:var(--pk);font-weight:700}#msgs td:last-child{font-family:var(--ui);font-size:17px;color:var(--ink);min-width:220px;white-space:pre-line}</style>
     <div class="er cut">
       <svg viewBox="0 0 1000 520" role="img" aria-label="Modelo entidad-relación: PERSONA aparece en FOTO (N:M), FOTO tomada en LUGAR (N:1) y PERSONA es amiga de PERSONA (N:M)">
         <line class="s" x1="210" y1="260" x2="250" y2="260"/><line class="s" x1="410" y1="260" x2="470" y2="260"/>
@@ -266,7 +266,7 @@ th{color:var(--pk);background:var(--pkA)}
 .box .hb{display:flex;justify-content:space-between;padding:6px 12px;background:var(--pk);color:#fff;font:14px var(--mono)}
 .box .in{padding:14px}
 .box h3{font-size:clamp(24px,3.6vw,32px);margin:0 0 10px}
-.box img{width:100%;display:block;border:1px solid var(--li);animation:dc 1.8s steps(9) forwards}
+.box img{width:100%;max-height:62vh;object-fit:contain;background:#05020a;display:block;border:1px solid var(--li);animation:dc 1.8s steps(9) forwards}
 .box .meta{font:14px var(--mono);color:var(--li);margin:8px 0 0}
 .box p{margin:6px 0 14px;color:#ffe0f0}
 @keyframes dc{0%{filter:blur(24px) hue-rotate(150deg) saturate(4) contrast(2)}60%{filter:blur(6px) hue-rotate(30deg)}100%{filter:none}}
@@ -298,16 +298,16 @@ const CONFIG = {
   // Amigos que dejan un mensaje. Escribe el texto de cada uno entre las comillas.
   amigos: [
     {nombre:'Celia', mensaje:'Esperemos que no faltes a este evento'},
-    {nombre:'Leo', mensaje:''},
-    {nombre:'Hugo', mensaje:''},
+    {nombre:'Leo', mensaje:"Feliz cumpleaños mi pitufina, gracias por enseñarme a copiar y las malas prácticas en esta vida, eres la mejor 🖤"},
+    {nombre:'Hugo', mensaje:"Por cada golpecito cuando tienes frío, por cada risa que nos echamos a tu lado y por las que queda aún por echarnos. Muchas facilidades y que cumplas muchos más y que el tiempo contigo se bañe en oro, de lo valioso que es para cualquiera de nosotros 🫂👊🏿"},
     {nombre:'Aparka', mensaje:''},
-    {nombre:'Scooby', mensaje:''},
-    {nombre:'Makeda', mensaje:''},
-    {nombre:'Félix', mensaje:''},
-    {nombre:'Rubén', mensaje:''},
-    {nombre:'Antonio Jesús', mensaje:''},
-    {nombre:'Nico', mensaje:''},
-    {nombre:'Steven', mensaje:''},
+    {nombre:'Scooby', mensaje:"Muchas felicidades a la que siempre va más putita, me alegro un montón de haberme reencontrado contigo y conocerte cada día un poco más 💛 feliz cumple Coca-Ina"},
+    {nombre:'Makeda', mensaje:"No sé ni como te sigo aguantando, menos mal que una de las dos es una diva de verdad, y no diré quien soy. Muchas felicidades preciosa 💜💐"},
+    {nombre:'Félix', mensaje:"Feliz cumple a mi caza yogurines preferida! 🎉 Sigue contándome los chismes, que si no me muero de aburrimiento en clase  ¡Por muchos más años juntos! 💕"},
+    {nombre:'Rubén', mensaje:"oh ina, oh ina\nde piel blanca como payina\npero estatura baja como Pitufina\nfeliz cumple, feliz cumple\nfin, ya está, un abrazox"},
+    {nombre:'Antonio Jesús', mensaje:"Por más años juntos, gnomo de jardín."},
+    {nombre:'Nico', mensaje:"Felicidades pitufinaaa te queremos muy poco 🫶🫶🫶"},
+    {nombre:'Steven', mensaje:"Felicidades pitufaaaa, ahí que cumplas muchos más y que papá pitufo te dé mucho colágeno y más cm de altura"},
     {nombre:'Alberto', mensaje:''}
   ],
   // Personas que salen en fotos pero no dejan mensaje
@@ -322,7 +322,7 @@ const CONFIG = {
     {titulo:'Día de convención', fecha:'2026-02-21', lugar:'Por confirmar', archivo:'img/foto3.jpg', texto:'Disfraces, comida de feria y una mesa en la que no cabía nadie más.', salen:['Ina','Hugo','Antonio Jesús','Celia','Leo','Alberto']},
     {titulo:'Cumple de Rubén', fecha:'2026-01-17', lugar:'Cadillac (Don Benito)', archivo:'img/foto4.jpg', texto:'El cumple de Rubén: futbolín a muerte y nadie quería soltar las barras.', salen:['Steven','Josema','Antonio','Izan','Antonio Jesús','Nico','Ina','Rubén']},
     {titulo:'Feria', fecha:'2025-09-06', lugar:'Villanueva de la Serena', archivo:'img/foto5.jpg', texto:'Ni idea de cómo acabamos ahí.'},
-    {titulo:'La más reciente', fecha:'2026-11-29', lugar:'Don Benito', archivo:'img/foto6.jpg', texto:'Y las que quedan.'}
+    {titulo:'Todos nuestros recuerdos', fecha:'2026-12-25', lugar:'Varios sitios', archivo:'img/foto6.jpg', texto:'Un año entero en una sola imagen. Y las que quedan.', salen:['Ina','Celia','Leo','Hugo','Aparka','Scooby','Makeda','Félix','Rubén','Antonio Jesús','Nico','Steven','Alberto']}
   ],
   mensajeFinal: 'Has reventado todas las capas. Este es el modelo de la base de datos que guarda nuestros recuerdos: personas que aparecen en fotos tomadas en lugares. Que el año que viene la tabla fotos tenga muchas más filas.'
 };
